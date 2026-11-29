@@ -12,7 +12,7 @@ entries, **ask questions**, get **calculations**, **PDF bills**, **Excel** and *
 | | |
 |---|---|
 | **Live app** (open on a phone in Chrome) | https://speakbook-ai.onrender.com |
-| **Demo video** (≤ 3 min) | _YouTube link — added at submission_ |
+| **Demo video** (2:38) | https://youtube.com/shorts/k6pgkL--Tl4 |
 | **Pitch deck** | [docs/pitch-deck.pdf](docs/pitch-deck.pdf) |
 
 The free Render plan sleeps when idle, so the first open can take about 50 seconds.
