@@ -1,0 +1,22 @@
+/* Compact: small text, tight rows — fits a long month on one page. */
+@page { size: A4; margin: 9mm; }
+body { color: #111; font-size: calc(8.5pt * var(--scale)); margin: 0; background: #fff; }
+.sheet { max-width: 800px; margin: 0 auto; padding: 6px; }
+.head { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid #333; }
+.logo { display: none; }
+h1 { margin: 0; font-size: calc(14pt * var(--scale)); }
+h2 { margin: 0; font-size: calc(10pt * var(--scale)); color: var(--accent); }
+h3 { margin: 8px 0 2px; font-size: calc(9.5pt * var(--scale)); }
+.meta { margin: 4px 0; display: flex; gap: 16px; }
+table { width: 100%; border-collapse: collapse; margin: 2px 0 6px; }
+th, td { border: .5px solid #bbb; padding: 2px 4px; text-align: start; }
+th { background: #f0f0f0; }
+.num { text-align: end; white-space: nowrap; }
+.totals { width: 50%; margin-inline-start: auto; }
+.totals td { border: none; }
+.totals .grand td { font-weight: 700; border-top: 1px solid #333; }
+.formula { margin-top: 4px; }
+.rule, .note { color: #555; }
+.sign { margin-top: 22px; text-align: end; }
+.sign .line { width: 140px; border-top: 1px solid #333; margin-inline-start: auto; }
+footer { margin-top: 10px; text-align: center; color: #888; }

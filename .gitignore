@@ -1,0 +1,15 @@
+.env
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.DS_Store
+.vscode/
+*.log
+.gstack/
+
+# video build outputs
+docs/video/frames/
+docs/video/out/
+docs/video/audio/

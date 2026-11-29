@@ -1,0 +1,23 @@
+/* Modern: colourful header band, zebra rows, rounded cards. */
+@page { size: A4; margin: 12mm; }
+body { color: #222; font-size: calc(11pt * var(--scale)); margin: 0; background: #fff; }
+.sheet { max-width: 780px; margin: 0 auto; padding: 8px; }
+.head { display: flex; align-items: center; gap: 14px; background: var(--accent); color: #fff; padding: 14px 16px; border-radius: 12px; }
+.logo { width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,.25); font-weight: 700; font-size: 24px; text-align: center; line-height: 46px; flex: none; }
+h1 { margin: 0; font-size: calc(21pt * var(--scale)); }
+h2 { margin: 2px 0 0; font-size: calc(12pt * var(--scale)); font-weight: 400; }
+h3 { margin: 18px 0 6px; color: var(--accent); font-size: calc(12pt * var(--scale)); }
+.meta { margin: 12px 2px; display: flex; gap: 24px; flex-wrap: wrap; color: #444; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 6px 0 12px; border-radius: 10px; overflow: hidden; border: 1px solid #e3ddd3; }
+th { background: var(--accent); color: #fff; padding: 7px 9px; text-align: start; }
+td { padding: 6px 9px; border-top: 1px solid #eee7dc; }
+tbody tr:nth-child(even) td { background: #faf6ef; }
+.num { text-align: end; white-space: nowrap; }
+.totals { width: 62%; margin-inline-start: auto; border: none; }
+.totals td { border-top: none; padding: 4px 9px; }
+.totals .grand td { background: var(--accent); color: #fff; font-weight: 700; font-size: 1.15em; }
+.formula { margin-top: 12px; padding: 10px 12px; background: #fff6ea; border-radius: 10px; border: 1px dashed var(--accent); }
+.rule, .note { color: #666; font-size: .85em; }
+.sign { margin-top: 44px; text-align: end; }
+.sign .line { width: 180px; border-top: 1px solid #333; margin-inline-start: auto; margin-bottom: 4px; }
+footer { margin-top: 24px; text-align: center; color: #999; font-size: .8em; }

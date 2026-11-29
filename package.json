@@ -1,0 +1,10 @@
+{
+  "name": "speakbook-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SpeakBook AI — speak your work, get your own app. Voice-first notebook for Indian small businesses.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/test_parser.mjs tests/test_dialogue.mjs"
+  }
+}

@@ -1,0 +1,15 @@
+# Render blueprint — free Docker web service with HTTPS (needed for the microphone on phones).
+services:
+  - type: web
+    name: speakbook-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: TTS_API_KEY
+        sync: false

@@ -1,0 +1,20 @@
+# docker compose up  →  open http://localhost:3000
+# Works with no .env file and no keys. To enable optional AI, copy .env.example to .env and add your key.
+services:
+  speakbook:
+    build: .
+    image: speakbook-ai:latest
+    container_name: speakbook-ai
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      TTS_API_KEY: ${TTS_API_KEY:-}
+    volumes:
+      - speakbook-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  speakbook-data:

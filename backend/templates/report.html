@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ d.lang }}" {% if rtl %}dir="rtl"{% endif %}>
+<head>
+<meta charset="utf-8">
+<title>{{ d.business }} — {{ d.title }}</title>
+<style>
+{{ fonts|safe }}
+:root { --accent: {{ accent if opt.color else '#222' }}; --scale: {{ opt.font_scale }}; }
+body { font-family: {{ font_stack|safe }}; }
+{{ css|safe }}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="head">
+    {% if opt.logo %}<div class="logo">{{ initial }}</div>{% endif %}
+    <div class="titles">
+      <h1>{{ d.business }}</h1>
+      <h2>{{ d.title }}</h2>
+    </div>
+  </header>
+  <section class="meta">
+    {% if d.person %}<div><b>{{ d.labels.name }}:</b> {{ d.person }}</div>{% endif %}
+    <div><b>{{ d.labels.period }}:</b> {{ d.period_text }}</div>
+  </section>
+
+  {% if not opt.summary_only %}
+  {% for tb in d.tables %}
+    {% if tb.title %}<h3>{{ tb.title }}</h3>{% endif %}
+    {% if tb.rows %}
+    <table>
+      <thead><tr>{% for c in tb.columns %}<th class="{{ 'num' if loop.index0 in tb.num_cols else '' }}">{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for r in tb.rows %}<tr>{% for c in r %}<td class="{{ 'num' if loop.index0 in tb.num_cols else '' }}">{{ c }}</td>{% endfor %}</tr>{% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  {% endfor %}
+  {% endif %}
+
+  {% for n in d.notes %}<p class="note">{{ n }}</p>{% endfor %}
+
+  {% if d.totals %}
+  <table class="totals">
+    {% for k, v in d.totals %}<tr class="{{ 'grand' if loop.last else '' }}"><td>{{ k }}</td><td class="num">{{ v }}</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+
+  {% if d.formula %}<div class="formula"><b>{{ d.labels.formula }}:</b> {{ d.formula }}</div>{% endif %}
+  {% if d.rule %}<div class="rule">{{ d.labels.rule }}: {{ d.rule }}</div>{% endif %}
+
+  <div class="sign"><div class="line"></div>{{ d.signature }}</div>
+  <footer>{{ d.generated }} · {{ d.generated_on }}</footer>
+</div>
+</body>
+</html>

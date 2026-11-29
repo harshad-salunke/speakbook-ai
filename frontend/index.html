@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0F1E">
+  <meta name="description" content="SpeakBook AI: speak your work, get your own app. A voice-first business register for India in 13 languages.">
+  <title>SpeakBook AI</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <noscript>SpeakBook AI needs JavaScript.</noscript>
+
+  <!-- ================= Welcome ================= -->
+  <section id="screen-welcome" class="screen welcome" hidden>
+    <div class="wl-glow" aria-hidden="true"></div>
+    <header class="wl-head">
+      <div class="brand light"><span class="brand-mark" id="brand-mark-0"></span><span class="brand-name">SpeakBook <b>AI</b></span></div>
+      <span class="wl-badge"><span class="dot"></span>Build for Bharat</span>
+    </header>
+    <div class="wl-grid">
+      <div class="wl-copy">
+        <p class="eyebrow">The voice-first business OS for Bharat</p>
+        <h1 class="wl-title">One book for<br><span class="grad">every business.</span><br>Just speak.</h1>
+        <p class="wl-sub">Kirana, construction site, boutique, dairy, salon, clinic, transport, farm: say what happened in your language.
+          A team of AI agents understands it, files it into the right page, answers your questions and reminds you what is next.</p>
+        <div class="wl-biz" aria-label="Works for">
+          <span>Kirana</span><span>Construction</span><span>Tailor</span><span>Dairy</span><span>Salon</span><span>Clinic</span><span>Transport</span><span>Farmer</span><span class="any">+ any business</span>
+        </div>
+        <div class="wl-cta">
+          <button class="btn accent xl" id="wl-start" type="button"><span>Start speaking</span><span class="btn-arrow" id="wl-start-ico"></span></button>
+          <span class="wl-note"><span id="wl-lock"></span>Free · No sign-up · 13 languages</span>
+        </div>
+        <ul class="wl-agents">
+          <li><b>Scribe</b><span>logs anything you say</span></li>
+          <li><b>Analyst</b><span>answers with the maths</span></li>
+          <li><b>Planner</b><span>reminds you on time</span></li>
+          <li><b>Architect</b><span>builds new pages by voice</span></li>
+        </ul>
+      </div>
+      <div class="wl-demo" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-top"><span class="ph-mark" id="ph-mark"></span><div><b id="ph-name">Shree Builders</b><small id="ph-role">Construction site</small></div><span class="ph-live">LIVE</span></div>
+          <div class="ph-stage" id="ph-stage"></div>
+          <div class="ph-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="ph-mic" id="ph-mic"></div>
+        </div>
+        <div class="float-chip c1" lang="ta">வணக்கம்</div>
+        <div class="float-chip c2" lang="bn">নমস্কার</div>
+        <div class="float-chip c3" lang="mr">नमस्कार</div>
+      </div>
+    </div>
+    <div class="wl-scripts" aria-hidden="true"><div class="wl-marquee" id="wl-marquee"></div></div>
+  </section>
+
+  <!-- ================= Onboarding (3 steps) ================= -->
+  <div id="onboard" class="ob" hidden>
+    <aside class="ob-aside">
+      <div class="brand light"><span class="brand-mark" id="brand-mark-1"></span><span class="brand-name">SpeakBook <b>AI</b></span></div>
+      <div class="ob-aside-body">
+        <p class="eyebrow">Set up in under a minute</p>
+        <h2 class="ob-aside-title">Your register,<br>built around your work.</h2>
+        <ol class="ob-steps" id="ob-steps">
+          <li data-step="1"><span class="n">1</span><div><b data-obl="step_lang"></b><small>हिंदी · English · தமிழ் · +10</small></div></li>
+          <li data-step="2"><span class="n">2</span><div><b data-obl="step_work"></b><small data-obl="role_hint"></small></div></li>
+          <li data-step="3"><span class="n">3</span><div><b data-obl="step_name"></b><small data-obl="name_hint"></small></div></li>
+        </ol>
+      </div>
+      <div class="ob-how">
+        <p class="eyebrow">How it works</p>
+        <div class="how-row"><span class="how-k">You say</span><span class="how-v">"Ramesh ko 500 ka udhaar"</span></div>
+        <div class="how-row"><span class="how-k">We write</span><span class="how-v"><b>Udhaar</b> · Ramesh · <b class="amt">₹500</b></span></div>
+        <div class="how-row"><span class="how-k">You share</span><span class="how-v">Monthly PDF on WhatsApp</span></div>
+      </div>
+    </aside>
+
+    <div class="ob-main">
+      <!-- Step 1 — language -->
+      <section id="screen-lang" class="screen onboard" hidden>
+        <header class="ob-head">
+          <button class="icon-btn" id="lang-back" type="button" aria-label="Back"></button>
+          <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+          <span class="step">Step 1 of 3</span>
+        </header>
+        <div class="ob-body">
+          <p class="eyebrow">Language · भाषा</p>
+          <h1 class="ob-title">Choose your language<span class="ob-title-2" lang="hi">अपनी भाषा चुनिए</span></h1>
+          <p class="ob-sub">SpeakBook will listen, speak and write in this language. You can change it any time.</p>
+          <div class="search">
+            <span class="search-ico" id="lang-search-ico"></span>
+            <input id="lang-search" type="search" placeholder="Search — Hindi, தமிழ், Bangla…" autocomplete="off" aria-label="Search language">
+          </div>
+          <div id="lang-grid" class="lang-grid" role="radiogroup" aria-label="Language"></div>
+          <p class="empty-note" id="lang-empty" hidden>No language matches. Try its English name.</p>
+        </div>
+        <footer class="ob-foot">
+          <button class="btn voice" id="lang-voice" type="button"><span class="mic-dot" id="lang-voice-ico"></span><span>Say it</span></button>
+          <button class="btn primary next" id="lang-next" type="button" disabled><span id="lang-next-label">Continue</span><span class="btn-arrow" data-arrow></span></button>
+        </footer>
+      </section>
+
+      <!-- Step 2 — work -->
+      <section id="screen-role" class="screen onboard" hidden>
+        <header class="ob-head">
+          <button class="icon-btn" id="role-back" type="button" aria-label="Back"></button>
+          <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
+          <span class="step" id="role-step"></span>
+        </header>
+        <div class="ob-body">
+          <p class="eyebrow" data-obl="step_work"></p>
+          <h1 class="ob-title" id="role-title"></h1>
+          <p class="ob-sub" id="role-hint"></p>
+          <div class="heard" id="role-heard" hidden></div>
+          <div id="role-list" class="role-list" role="radiogroup"></div>
+        </div>
+        <footer class="ob-foot">
+          <button class="btn voice round-sm" id="role-mic" type="button" aria-label="Speak"></button>
+          <button class="btn primary next" id="role-next" type="button" disabled></button>
+        </footer>
+      </section>
+
+      <!-- Step 2b — custom work -->
+      <section id="screen-custom" class="screen onboard" hidden>
+        <header class="ob-head">
+          <button class="icon-btn" id="custom-back" type="button" aria-label="Back"></button>
+          <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
+          <span class="step" id="custom-step"></span>
+        </header>
+        <div class="ob-body">
+          <p class="eyebrow" data-obl="step_work"></p>
+          <h1 class="ob-title" id="custom-title"></h1>
+          <p class="ob-sub" id="custom-sub"></p>
+          <div class="field big">
+            <textarea id="custom-input" rows="3" placeholder="Shoot, payment, advance"></textarea>
+            <button class="field-mic" id="custom-mic" type="button" aria-label="Speak"></button>
+          </div>
+        </div>
+        <footer class="ob-foot">
+          <span></span>
+          <button class="btn primary next" id="custom-next" type="button"></button>
+        </footer>
+      </section>
+
+      <!-- Step 3 — business name -->
+      <section id="screen-name" class="screen onboard" hidden>
+        <header class="ob-head">
+          <button class="icon-btn" id="name-back" type="button" aria-label="Back"></button>
+          <div class="progress" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <span class="step" id="name-step"></span>
+        </header>
+        <div class="ob-body">
+          <div class="chosen-role" id="chosen-role"></div>
+          <h1 class="ob-title" id="name-title"></h1>
+          <p class="ob-sub" data-obl="name_hint"></p>
+          <div class="field big">
+            <input id="name-input" autocomplete="organization" placeholder="Sai General Store">
+            <button class="field-mic" id="name-mic" type="button" aria-label="Speak"></button>
+          </div>
+          <div class="heard" id="name-heard" hidden></div>
+          <div class="preview" id="name-preview" aria-hidden="true"></div>
+        </div>
+        <footer class="ob-foot">
+          <span></span>
+          <button class="btn accent next" id="name-next" type="button" disabled></button>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <section id="screen-build" class="screen build" hidden>
+    <div class="wl-glow" aria-hidden="true"></div>
+    <div class="build-inner">
+      <div class="build-orb"><span class="brand-mark large" id="brand-mark-2"></span><span class="orb-ring"></span></div>
+      <h1 class="build-title" id="build-title"></h1>
+      <p class="build-name" id="build-name"></p>
+      <div class="build-bar"><i id="build-bar"></i></div>
+      <ol class="build-list" id="build-list"></ol>
+    </div>
+  </section>
+
+  <!-- ================= App ================= -->
+  <section id="screen-app" class="screen app" hidden>
+    <header class="topbar">
+      <div class="tb-mark" id="tb-mark"></div>
+      <div class="tb-titles">
+        <h1 id="tb-name"></h1>
+        <p id="tb-role"></p>
+      </div>
+      <button class="tb-voice" id="tb-voice" type="button" aria-label="Voice replies"></button>
+      <button class="tb-lang" id="tb-lang" type="button"></button>
+    </header>
+
+    <div class="banner" id="banner-nomic" hidden></div>
+
+    <!-- Home: voice command center -->
+    <main class="view" id="view-home">
+      <section class="hero-card" aria-labelledby="hero-title">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-row">
+          <div class="hero-text">
+            <p class="hello" id="hello-line"></p>
+            <h2 class="hero-title" id="hero-title"></h2>
+            <p class="hero-sub" id="hero-sub"></p>
+          </div>
+          <button class="hero-mic" id="hero-mic" type="button" aria-label="Tap and speak">
+            <span class="hm-ring"></span><span class="hm-ring r2"></span><span class="hm-core" id="hero-mic-ico"></span>
+          </button>
+        </div>
+        <div class="hero-live" id="live" hidden></div>
+        <div class="agent-rail" id="agent-rail" aria-live="polite"></div>
+      </section>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="home-grid">
+        <div class="col-main">
+          <section class="panel convo" aria-labelledby="convo-h">
+            <div class="convo-head">
+              <span class="convo-av" id="convo-av"></span>
+              <div class="convo-id"><h2 id="convo-h"></h2><p class="ai-pill" id="ai-pill"></p></div>
+              <button class="icon-btn small" id="btn-repeat" type="button" aria-label="Repeat last reply"></button>
+            </div>
+            <ol class="log" id="log" aria-live="polite"></ol>
+            <div class="choices" id="choices"></div>
+            <div class="quick" id="suggest" aria-label="Try saying"></div>
+            <form class="composer" id="composer">
+              <button type="button" class="comp-mic" id="comp-mic" aria-label="Speak"></button>
+              <input id="type-input" autocomplete="off" enterkeyhint="send">
+              <button type="submit" class="send" id="send-btn" aria-label="Send"></button>
+            </form>
+            <p class="comp-hint" id="comp-hint"></p>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 id="h-activity"></h2></div>
+            <ul class="activity" id="activity"></ul>
+          </section>
+        </div>
+        <aside class="side">
+          <section class="panel brief" id="brief-panel" hidden>
+            <div class="panel-head"><h2 id="h-brief"></h2><button class="icon-btn small" id="brief-refresh" type="button" aria-label="Refresh"></button></div>
+            <div class="brief-body" id="brief-body"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 id="h-tasks"></h2></div>
+            <ul class="tasks" id="tasks"></ul>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 id="h-regs"></h2><button class="link" id="go-registers" type="button"></button></div>
+            <ul class="page-grid" id="home-regs"></ul>
+            <p class="new-page-hint" id="new-page-hint"></p>
+          </section>
+          <h2 id="h-try" hidden></h2>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Registers: khata-style books -->
+    <main class="view" id="view-registers" hidden>
+      <div id="registers-index">
+        <div class="books-head">
+          <div><h2 class="view-title" id="h-registers"></h2><p class="view-sub" id="books-sub"></p></div>
+        </div>
+        <div class="books-summary" id="books-summary"></div>
+        <div class="search books-search">
+          <span class="search-ico" id="books-search-ico"></span>
+          <input id="books-search" type="search" autocomplete="off" aria-label="Search">
+        </div>
+        <ul class="book-grid" id="all-regs"></ul>
+        <p class="new-page-hint" id="books-new-hint"></p>
+      </div>
+
+      <div id="register-detail" hidden>
+        <section class="rd-hero" id="rd-hero">
+          <div class="rd-top">
+            <button class="rd-back" id="reg-back" type="button"></button>
+            <div class="rd-actions">
+              <button class="rd-act" id="reg-pdf" type="button"></button>
+              <button class="rd-act" id="reg-excel" type="button"></button>
+            </div>
+          </div>
+          <div class="rd-id">
+            <div class="reg-ico big" id="reg-ico"></div>
+            <div class="rd-titles"><h2 class="view-title" id="reg-title"></h2><p class="rd-kind" id="rd-kind"></p></div>
+          </div>
+          <div class="rd-stats" id="rd-stats"></div>
+          <p class="detail-stat" id="reg-stat" hidden></p>
+        </section>
+        <div class="rd-tabs" id="rd-tabs" role="tablist"></div>
+        <div class="search rd-search" id="rd-search-wrap">
+          <span class="search-ico" id="rd-search-ico"></span>
+          <input id="rd-search" type="search" autocomplete="off" aria-label="Search">
+        </div>
+        <div id="rd-body"></div>
+        <h2 id="h-entries" hidden></h2><ul id="reg-list" hidden></ul>
+        <button class="rd-speak" id="rd-speak" type="button"><span class="rd-speak-mic" id="rd-speak-mic"></span><span class="rd-speak-text"><small id="reg-say-label"></small><b id="reg-say"></b></span></button>
+      </div>
+    </main>
+
+    <!-- Reports -->
+    <main class="view" id="view-reports" hidden>
+      <h2 class="view-title" id="h-reports"></h2>
+      <p class="view-sub" id="reports-sub"></p>
+      <ul class="report-list panel" id="report-list"></ul>
+      <button class="btn secondary wide" id="excel-all" type="button"></button>
+      <section class="panel">
+        <div class="panel-head"><h2 id="h-design"></h2></div>
+        <div class="segmented" id="theme-row" role="radiogroup"></div>
+      </section>
+    </main>
+
+    <!-- Settings -->
+    <main class="view" id="view-settings" hidden>
+      <h2 class="view-title" id="h-settings"></h2>
+      <section class="panel">
+        <div class="panel-head"><h2 id="h-assistant"></h2></div>
+        <div class="status" id="status-row"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2 id="h-rates"></h2></div>
+        <div id="settings-rates" class="form-rows"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2 id="h-contacts"></h2></div>
+        <div id="settings-people" class="form-rows"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2 id="h-language"></h2></div>
+        <select id="settings-lang" class="select" aria-label="Language"></select>
+      </section>
+      <button class="btn danger wide" id="btn-reset" type="button"></button>
+      <p class="fineprint" id="fineprint"></p>
+    </main>
+
+    <!-- Bottom navigation with the microphone in the middle -->
+    <nav class="tabbar" aria-label="Main">
+      <button class="tab on" data-view="home" type="button"><span class="tab-ico" data-ico="home"></span><span class="tab-label" data-ui="nav_home"></span></button>
+      <button class="tab" data-view="registers" type="button"><span class="tab-ico" data-ico="registers"></span><span class="tab-label" data-ui="nav_books"></span></button>
+      <div class="mic-slot">
+        <button class="mic" id="mic" type="button" aria-label="Tap and speak"><span class="mic-ring"></span><span id="mic-ico"></span></button>
+      </div>
+      <button class="tab" data-view="reports" type="button"><span class="tab-ico" data-ico="reports"></span><span class="tab-label" data-ui="nav_reports"></span></button>
+      <button class="tab" data-view="settings" type="button"><span class="tab-ico" data-ico="settings"></span><span class="tab-label" data-ui="nav_settings"></span></button>
+    </nav>
+    <div class="mic-status" id="mic-status" aria-live="polite"></div>
+  </section>
+
+  <!-- ================= Sheets ================= -->
+  <div class="sheet-wrap" id="sheet-pdf" hidden>
+    <div class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="pdf-title">
+      <div class="sheet-head"><h2 id="pdf-title">PDF</h2><button class="icon-btn" data-close type="button" aria-label="Close"></button></div>
+      <p class="pdf-summary" id="pdf-summary"></p>
+      <iframe id="pdf-frame" title="PDF preview" sandbox="allow-same-origin"></iframe>
+      <div class="sheet-actions">
+        <a class="btn secondary" id="pdf-download" download></a>
+        <button class="btn whatsapp" id="pdf-share" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-wrap" id="sheet-build" hidden>
+    <div class="sheet builder" role="dialog" aria-modal="true" aria-labelledby="pb-title">
+      <div class="sheet-head">
+        <div class="pb-head"><span class="pb-ico" id="pb-ico"></span><div><small class="pb-kicker">PDF</small><h2 id="pb-title"></h2></div></div>
+        <button class="icon-btn" data-close type="button" aria-label="Close"></button>
+      </div>
+      <div class="pb-grid">
+        <div class="pb-opts">
+          <section class="pb-group" id="pb-person-group">
+            <h3 id="pb-h-person"></h3>
+            <div class="pb-chips" id="pb-person"></div>
+          </section>
+          <section class="pb-group">
+            <h3 id="pb-h-period"></h3>
+            <div class="pb-chips" id="pb-period"></div>
+          </section>
+          <section class="pb-group">
+            <h3 id="pb-h-design"></h3>
+            <div class="pb-themes" id="pb-theme"></div>
+          </section>
+          <div class="pb-summary" id="pb-summary" aria-live="polite"></div>
+        </div>
+        <div class="pb-preview">
+          <iframe id="pb-frame" title="PDF preview" sandbox="allow-same-origin"></iframe>
+          <div class="pb-loading" id="pb-loading" hidden><span></span></div>
+        </div>
+      </div>
+      <div class="sheet-actions pb-actions">
+        <button class="btn whatsapp" id="pb-wa" type="button"></button>
+        <button class="btn primary" id="pb-download" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-wrap" id="sheet-wa" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wa-title">
+      <div class="sheet-head"><h2 id="wa-title">WhatsApp</h2><button class="icon-btn" data-close type="button" aria-label="Close"></button></div>
+      <pre class="wa-text" id="wa-text"></pre>
+      <div class="wa-links" id="wa-links"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

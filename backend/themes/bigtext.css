@@ -1,0 +1,22 @@
+/* Big text: for elderly users — large fonts, high contrast, generous spacing. */
+@page { size: A4; margin: 12mm; }
+body { color: #000; font-size: calc(16pt * var(--scale)); margin: 0; background: #fff; }
+.sheet { max-width: 780px; margin: 0 auto; padding: 8px; }
+.head { display: flex; align-items: center; gap: 14px; border-bottom: 4px solid #000; padding-bottom: 10px; }
+.logo { width: 60px; height: 60px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 32px; text-align: center; line-height: 60px; flex: none; }
+h1 { margin: 0; font-size: calc(28pt * var(--scale)); }
+h2 { margin: 4px 0 0; font-size: calc(18pt * var(--scale)); }
+h3 { margin: 18px 0 6px; font-size: calc(17pt * var(--scale)); }
+.meta { margin: 12px 0; display: flex; flex-direction: column; gap: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; }
+th, td { border: 2px solid #000; padding: 9px 10px; text-align: start; }
+th { background: #ffe9a8; }
+.num { text-align: end; white-space: nowrap; font-weight: 700; }
+.totals { width: 100%; }
+.totals td { border: none; border-bottom: 2px solid #000; }
+.totals .grand td { font-size: 1.3em; font-weight: 700; background: #ffe9a8; }
+.formula { margin-top: 14px; padding: 12px; border: 3px solid #000; font-size: 1.05em; }
+.rule, .note { font-size: .8em; }
+.sign { margin-top: 50px; text-align: end; }
+.sign .line { width: 220px; border-top: 2px solid #000; margin-inline-start: auto; margin-bottom: 4px; }
+footer { margin-top: 24px; text-align: center; font-size: .7em; }
