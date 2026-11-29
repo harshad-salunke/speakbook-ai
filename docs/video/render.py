@@ -7,6 +7,8 @@
 Needs: pip install playwright imageio-ffmpeg  (uses the installed Google Chrome).
 """
 import argparse, json, subprocess, sys, re
+from urllib.parse import quote
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import imageio_ffmpeg
@@ -34,20 +36,55 @@ def scene_audio(folder: Path):
     return files
 
 
+CHROME_ARGS = ["--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows"]
+
+
+def grab(page, t: float, tries: int = 4) -> bytes:
+    for k in range(tries):
+        try:
+            page.evaluate(f"seek({t})")
+            return page.screenshot(type="jpeg", quality=92, timeout=120000)
+        except Exception as e:  # a busy machine can stall one screenshot; just retry it
+            print(f"retry frame t={t:.2f}: {str(e)[:80]}", flush=True)
+    raise RuntimeError(f"frame at t={t} failed {tries} times")
+
+
+def render_chunk(url: str, f0: int, f1: int, out: str) -> str:
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel="chrome", args=CHROME_ARGS)
+        page = b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+        page.set_default_timeout(120000)
+        page.goto(url, wait_until="networkidle")
+        page.evaluate("window.ready")
+        enc = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
+                                "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), out],
+                               stdin=subprocess.PIPE)
+        for f in range(f0, f1):
+            enc.stdin.write(grab(page, f / FPS))
+            if (f - f0) % (FPS * 15) == 0:
+                print(f"[{f0}-{f1}] frame {f}", flush=True)
+        enc.stdin.close(); enc.wait()
+        b.close()
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--audio", type=Path)
     ap.add_argument("--music", type=Path, help="optional background music, mixed quietly")
     ap.add_argument("--stills")
     ap.add_argument("--links", default="")
+    ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--out", type=Path, default=HERE / "out" / "speakbook-demo.mp4")
     a = ap.parse_args()
 
-    durs, clips = DEFAULT[:], []
+    durs, clips, cues = DEFAULT[:], [], {}
     if a.audio:
         clips = scene_audio(a.audio)
         # each scene = its narration + breathing room (fade in / out of the scene)
         durs = [round(clip_len(c) + (1.6 if i in (5, 6, 7, 8) else 1.0), 2) for i, c in enumerate(clips)]
+        cf = a.audio / "cues.json"
+        cues = {k: round(v["t"] + 0.5, 2) for k, v in json.loads(cf.read_text()).items()} if cf.exists() else {}
     total = sum(durs)
     print("scene lengths:", durs, "total", round(total, 1), "s")
     if total > 179:
@@ -55,7 +92,9 @@ def main():
 
     url = (HERE / "film.html").as_uri() + "?render=1&dur=" + ",".join(map(str, durs))
     if a.links:
-        url += "&links=" + a.links
+        url += "&links=" + quote(a.links)
+    if cues:
+        url += "&cues=" + quote(json.dumps(cues))
     a.out.parent.mkdir(parents=True, exist_ok=True)
     silent = a.out.with_name(a.out.stem + "_silent.mp4")
 
@@ -70,16 +109,21 @@ def main():
                 page.screenshot(path=str(a.out.parent / f"still_{float(t):06.1f}.png"))
                 print("still", t)
             b.close(); return
-        n = int(total * FPS)
-        enc = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
-                                "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
-        for f in range(n):
-            page.evaluate(f"seek({f / FPS})")
-            enc.stdin.write(page.screenshot(type="jpeg", quality=92))
-            if f % (FPS * 10) == 0:
-                print(f"frame {f}/{n}", flush=True)
-        enc.stdin.close(); enc.wait()
         b.close()
+
+    # frames are independent (seek is deterministic), so render chunks in parallel Chrome instances and join them
+    n = int(total * FPS)
+    W = max(1, a.workers)
+    bounds = [(n * k // W, n * (k + 1) // W) for k in range(W)]
+    parts = [silent.with_name(f"part{k:02d}.mp4") for k in range(W)]
+    with ProcessPoolExecutor(W) as ex:
+        list(ex.map(render_chunk, [url] * W, [b0 for b0, _ in bounds], [b1 for _, b1 in bounds], map(str, parts)))
+    lst = silent.with_name("parts.txt")
+    lst.write_text("".join(f"file '{p.name}'\n" for p in parts))
+    subprocess.run([FF, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(silent)], check=True)
+    for p_ in parts:
+        p_.unlink()
+    lst.unlink()
 
     if not clips:
         silent.replace(a.out); print("wrote", a.out); return

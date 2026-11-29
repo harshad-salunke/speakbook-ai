@@ -166,6 +166,18 @@ svg.wires path.a { animation-name: draw; animation-duration: 1.2s; animation-tim
 #tag { position: absolute; right: 84px; top: 64px; font-size: 24px; font-weight: 700; color: var(--muted); letter-spacing: .06em; z-index: 50; }
 #bar { position: absolute; left: 0; bottom: 0; height: 10px; width: 100%; background: var(--marigold); transform-origin: left; z-index: 50;
   animation: bar linear both; animation-duration: calc(var(--T) * 1s); } @keyframes bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* S1 notebooks of different businesses */
+.nb { position: absolute; width: 430px; height: 470px; background: var(--paper); border-radius: 12px 22px 22px 12px; transform: rotate(var(--r));
+  box-shadow: 0 40px 90px -30px rgba(0,0,0,.85), inset 18px 0 0 #e9dfc8; padding: 34px 30px 0 70px;
+  background-image: repeating-linear-gradient(transparent 0 66px, #c9d6ee 66px 68px); background-position: 0 108px; }
+.nb::before { content: ""; position: absolute; left: 56px; top: 0; bottom: 0; width: 3px; background: #e9a3a3; }
+.nb .nt { font: 700 44px "Kalam", cursive; color: #26324f; height: 74px; }
+.nb .nl { font: 400 38px/68px "Kalam", cursive; color: #1d2b6b; display: flex; justify-content: space-between; gap: 10px; white-space: nowrap; }
+.nb .nl em { font-style: normal; color: #b3261e; }
+.nb .nbl { position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%); padding: 10px 26px; border-radius: 99px; background: var(--marigold); color: var(--night); font-size: 28px; font-weight: 800; white-space: nowrap; }
+.nb.a.pop { animation-name: nbIn; } @keyframes nbIn { from { opacity: 0; transform: rotate(calc(var(--r) * 3)) scale(.6) translateY(80px); } to { opacity: 1; transform: rotate(var(--r)); } }
+.say .t em.tr { display: block; font-style: normal; font-size: 26px; color: var(--muted); font-weight: 600; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -176,21 +188,15 @@ svg.wires path.a { animation-name: draw; animation-duration: 1.2s; animation-tim
 
   <!-- S1 HOOK: the paper notebook -->
   <section class="scene" data-i="0">
-    <div class="pad" style="top:180px">
-      <p class="kicker a fade" style="--at:.3s">Pune · 8:40 am</p>
-      <h1 class="h1 a up" style="--at:.6s;margin-top:24px">This is Ramesh's<br><span class="hl">notebook.</span></h1>
+    <div class="pad" style="top:170px">
+      <p class="kicker a fade" style="--at:.2s">India · every street</p>
+      <h1 class="h1 a up" style="--at:.4s;margin-top:22px;font-size:84px">Every small business<br>runs on a <span class="hl">notebook.</span></h1>
     </div>
-    <div class="book a up" style="--at:.4s">
-      <div class="hd">उधार खाता — नवंबर</div>
-      <div class="ln a wipe" style="top:238px;--f:.18">रमेश <em>₹250</em></div>
-      <div class="ln a wipe" style="top:318px;--f:.26">सुरेश दूध 2 ली. <em>₹120</em></div>
-      <div class="ln a wipe" style="top:398px;--f:.34">बिक्री (आज) <em>₹4500</em></div>
-      <div class="ln a wipe" style="top:478px;--f:.42">रमेश जमा <em>₹100?</em></div>
-      <div class="scrib a" style="top:500px;--f:.55"></div>
-      <div class="ln a wipe" style="top:558px;--f:.6">मीना — ?? <em>₹ ...</em></div>
-      <div class="coffee"></div>
-    </div>
-    <div class="pad a up" style="top:1640px;--f:.72"><p class="lead" style="font-size:44px">Every udhaar. Every sale. <b class="hl">On paper.</b><br>And Ramesh is not alone.</p></div>
+    <div class="nb a pop" data-cue="books" data-off="0.6" style="left:70px;top:560px;--r:-5deg"><div class="nt">उधार खाता</div><div class="nl">रमेश <em>₹250</em></div><div class="nl">सुरेश <em>₹120</em></div><div class="nl">बिक्री <em>₹4500</em></div><span class="nbl">Kirana</span></div>
+    <div class="nb a pop" data-cue="books" data-off="1.5" style="left:570px;top:600px;--r:4deg"><div class="nt">ऑर्डर बुक</div><div class="nl">मीना ब्लाउज़ <em>₹450</em></div><div class="nl">कुर्ता × 2 <em>₹900</em></div><div class="nl">डिलीवरी — शनि</div><span class="nbl">Tailor</span></div>
+    <div class="nb a pop" data-cue="books" data-off="2.6" style="left:90px;top:1110px;--r:3deg"><div class="nt">हाज़िरी</div><div class="nl">12 मज़दूर × <em>₹700</em></div><div class="nl">सीमेंट 40 बोरी</div><div class="nl">रेत — 2 ट्रक</div><span class="nbl">Construction</span></div>
+    <div class="nb a pop" data-cue="books" data-off="3.6" style="left:560px;top:1150px;--r:-4deg"><div class="nt">दूध रजिस्टर</div><div class="nl">शंकर 4.5 ली. <em>₹225</em></div><div class="nl">गणेश 6 ली. <em>₹300</em></div><div class="nl">फैट 6.5</div><span class="nbl">Dairy</span></div>
+    <div class="pad a up" style="top:1700px;--f:.62"><p class="lead" style="font-size:44px">Every rupee, <b class="hl">written by hand.</b></p></div>
   </section>
 
   <!-- S2 SCALE -->
@@ -271,70 +277,65 @@ svg.wires path.a { animation-name: draw; animation-duration: 1.2s; animation-tim
 
   <!-- S6 ONBOARDING (real app screens) -->
   <section class="scene" data-i="5">
-    <div class="cap"><span class="step a fade">① SET UP</span><h2 class="h2 a up" style="--at:.15s">One tap. <span class="hl">Then just speak.</span></h2></div>
+    <div class="cap"><span class="step a fade">① SET UP</span><h2 class="h2 a up" style="--at:.15s">One tap. <span class="hl">Then say what you do.</span></h2></div>
     <div class="phone in"><div class="screen"><div class="sbar"><b>9:41</b><i></i><span>▂▄▆ ᯤ ▮</span></div>
       <img src="assets/01_welcome.jpg" alt="">
-      <span class="tap a" style="left:50%;top:73.5%;--f:.08"></span>
-      <img class="a scr" style="--f:.12" src="assets/02_lang.jpg" alt="">
-      <span class="tap a" style="left:27%;top:43.5%;--f:.18"></span>
-      <img class="a scr" style="--f:.2" src="assets/03_lang_hi.jpg" alt="">
-      <span class="tap a" style="left:68%;top:94.6%;--f:.25"></span>
-      <img class="a scr" style="--f:.28" src="assets/04_role.jpg" alt="">
-      <img class="a scr" style="--f:.52" src="assets/05_role_kirana.jpg" alt="">
-      <span class="tap a" style="left:68%;top:94.6%;--f:.58"></span>
-      <img class="a scr" style="--f:.61" src="assets/07_name_filled.jpg" alt="">
-      <img class="a scr" style="--f:.72" src="assets/08_build0.jpg" alt="">
-      <img class="a scr" style="--f:.84" src="assets/12_home.jpg" alt="">
+      <span class="tap a" style="left:50%;top:73.5%;--at:.9s"></span>
+      <img class="a scr" style="--at:1.2s" src="assets/02_lang.jpg" alt="">
+      <span class="tap a" style="left:27%;top:43.5%;--at:2s"></span>
+      <img class="a scr" style="--at:2.2s" src="assets/03_lang_hi.jpg" alt="">
+      <span class="tap a" style="left:68%;top:94.6%;--at:2.9s"></span>
+      <img class="a scr" style="--at:3.2s" src="assets/04_role.jpg" alt="">
+      <img class="a scr" data-cue="onb_say" data-off="1.5" src="assets/05_role_kirana.jpg" alt="">
+      <img class="a scr" data-cue="onb_built" data-off="-0.3" src="assets/08_build0.jpg" alt="">
+      <img class="a scr" data-cue="onb_built" data-off="2.2" src="assets/12_home.jpg" alt="">
     </div></div>
-    <div class="say a" style="top:1580px;--f:.32;--hold:3.8s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You say</small>“Main kirana dukaan chalata hoon”</p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
-    <div class="call mg a right" style="right:40px;top:1220px;--f:.76"><b>App built ✓</b><span>Udhaar · Stock · Sales</span></div>
+    <div class="say a" data-cue="onb_say" data-off="-0.15" style="top:1560px;--hold:3.2s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You say</small>“मैं किराना दुकान चलाता हूँ”<em class="tr">I run a kirana shop</em></p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="call mg a right" data-cue="onb_built" data-off="2.6" style="right:30px;top:1180px"><b>Your app ✓</b><span>Udhaar · Stock · Sales</span></div>
   </section>
 
   <!-- S7 SPEAK ENTRIES -->
   <section class="scene" data-i="6">
-    <div class="cap"><span class="step a fade">② SPEAK</span><h2 class="h2 a up" style="--at:.15s">Say it. <span class="hl">It's saved.</span></h2></div>
+    <div class="cap"><span class="step a fade">② ANY BUSINESS</span><h2 class="h2 a up" style="--at:.15s">Same app. <span class="hl">Your business.</span></h2></div>
     <div class="phone in"><div class="screen"><div class="sbar"><b>9:41</b><i></i><span>▂▄▆ ᯤ ▮</span></div>
-      <img src="assets/12_home.jpg" alt="">
-      <img class="a scr" style="--f:.2" src="assets/13_e1_confirm.jpg" alt="">
-      <img class="a scr" style="--f:.6" src="assets/16_e2_saved.jpg" alt="">
+      <img src="assets/20_c_role.jpg" alt="">
+      <img class="a scr" data-cue="biz_built" data-off="-0.2" src="assets/21_c_home.jpg" alt="">
     </div></div>
-    <div class="say a" style="top:1580px;--f:.04;--hold:3.4s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You say</small>“Ramesh ko 250 udhaar diya”</p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
-    <div class="call ok a left" style="left:40px;top:1180px;--f:.24"><b>₹250 उधार ✓</b><span>Saved · Undo anytime</span></div>
-    <div class="say a" style="top:1580px;--f:.42;--hold:4.2s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>One sentence, two pages</small>“Ramesh ne 100 diye aur aaj ki bikri 4500”</p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
-    <div class="call mg a right" style="right:40px;top:860px;--f:.66"><b>₹100 जमा</b><span>→ Udhaar page</span></div>
-    <div class="call mg a right" style="right:40px;top:1060px;--f:.72"><b>₹4,500 बिक्री</b><span>→ Sales page</span></div>
+    <div class="say a" data-cue="biz_say" data-off="-0.15" style="top:1560px;--hold:3s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You say</small>“मैं construction का ठेकेदार हूँ”<em class="tr">I'm a construction contractor</em></p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <span class="persona a pop" data-cue="biz_built" data-off="2.2" style="left:36px;top:620px">✂️ Tailor</span>
+    <span class="persona a pop" data-cue="biz_built" data-off="2.6" style="right:36px;top:740px">🥛 Dairy</span>
+    <span class="persona a pop" data-cue="biz_built" data-off="3.0" style="left:28px;top:880px">💇 Salon</span>
+    <span class="persona a pop" data-cue="biz_built" data-off="3.4" style="right:28px;top:1020px">🩺 Clinic</span>
+    <span class="persona a pop" data-cue="biz_built" data-off="3.8" style="left:36px;top:1160px">🚚 Transport</span>
+    <span class="persona a pop" data-cue="biz_built" data-off="4.2" style="right:36px;top:1300px">➕ Anything else</span>
+    <div class="call mg a up" data-cue="biz_built" data-off="5.6" style="left:70px;right:70px;top:1560px;text-align:center"><b>Architect agent</b><span>designs the pages for any business, from one sentence</span></div>
   </section>
 
   <!-- S8 ASK & ACT -->
   <section class="scene" data-i="7">
-    <div class="cap"><span class="step a fade">③ ASK &amp; ACT</span><h2 class="h2 a up" style="--at:.15s">Ask anything. <span class="hl">Maths shown.</span></h2></div>
+    <div class="cap"><span class="step a fade">③ SPEAK</span><h2 class="h2 a up" style="--at:.15s">Say it. <span class="hl">It's saved.</span></h2></div>
     <div class="phone in"><div class="screen"><div class="sbar"><b>9:41</b><i></i><span>▂▄▆ ᯤ ▮</span></div>
-      <img src="assets/16_e2_saved.jpg" alt="">
-      <img class="a scr" style="--f:.18" src="assets/17_ask.jpg" alt="">
-      <img class="a scr" style="--f:.56" src="assets/19_pdf.jpg" alt="">
-      <span class="tap a" style="left:70%;top:93.5%;--f:.82"></span>
+      <img src="assets/21_c_home.jpg" alt="">
+      <img class="a scr" data-cue="ent_say" data-off="3.4" src="assets/22_c_entry.jpg" alt="">
     </div></div>
-    <div class="say a" style="top:1580px;--f:.03;--hold:3.2s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You ask</small>“Ramesh ka kitna baaki hai?”</p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
-    <div class="call ok a left" style="left:40px;top:1160px;--f:.24"><b>₹150 बाकी</b><span>250 − 100 = 150 · verified</span></div>
-    <div class="say a" style="top:1580px;--f:.44;--hold:3s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You say</small>“Ramesh ka PDF banao”</p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
-    <div class="call mg a right" style="right:30px;top:1500px;--f:.8;z-index:25"><b>PDF → WhatsApp</b><span>By voice. No typing.</span></div>
+    <div class="say a" data-cue="ent_say" data-off="-0.15" style="top:1560px;--hold:4.4s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>One sentence</small>“आज 12 मज़दूर आए, और cement 40 बोरी आया”<em class="tr">12 workers came today, and 40 bags of cement</em></p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="call ok a left" data-cue="ent_saved" data-off="0" style="left:30px;top:1020px"><b>12 मज़दूर ✓</b><span>→ Labour page</span></div>
+    <div class="call ok a right" data-cue="ent_saved" data-off=".5" style="right:30px;top:1240px"><b>40 बोरी cement ✓</b><span>→ Material page</span></div>
   </section>
 
   <!-- S9 ANY BUSINESS -->
   <section class="scene" data-i="8">
-    <div class="cap"><span class="step a fade">④ ANY BUSINESS</span><h2 class="h2 a up" style="--at:.15s">Same app. <span class="hl">Your business.</span></h2></div>
+    <div class="cap"><span class="step a fade">④ ASK &amp; ACT</span><h2 class="h2 a up" style="--at:.15s">Ask anything. <span class="hl">Maths shown.</span></h2></div>
     <div class="phone in"><div class="screen"><div class="sbar"><b>9:41</b><i></i><span>▂▄▆ ᯤ ▮</span></div>
-      <img src="assets/20_c_role.jpg" alt="">
-      <img class="a scr" style="--f:.42" src="assets/21_c_home.jpg" alt="">
-      <img class="a scr" style="--f:.68" src="assets/23_c_saved.jpg" alt="">
+      <img src="assets/16_e2_saved.jpg" alt="">
+      <img class="a scr" data-cue="ask_ans" data-off="-0.3" src="assets/17_ask.jpg" alt="">
+      <img class="a scr" data-cue="pdf_say" data-off="1.4" src="assets/19_pdf.jpg" alt="">
+      <span class="tap a" data-cue="pdf_done" data-off=".9" style="left:70%;top:93.5%"></span>
     </div></div>
-    <span class="persona a pop" style="left:40px;top:640px;--f:.05">✂️ Tailor</span>
-    <span class="persona a pop" style="right:40px;top:760px;--f:.1">🥛 Dairy</span>
-    <span class="persona a pop" style="left:30px;top:900px;--f:.15">💇 Salon</span>
-    <span class="persona a pop" style="right:30px;top:1040px;--f:.2">🩺 Clinic</span>
-    <span class="persona a pop" style="left:40px;top:1180px;--f:.25">🚚 Transport</span>
-    <div class="say a" style="top:1580px;--f:.12;--hold:3.6s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You say</small>“Main construction ka thekedaar hoon”</p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
-    <div class="call ok a right" style="right:40px;top:1330px;--f:.74"><b>12 mazdoor · 40 bori</b><span>Labour + Material, one sentence</span></div>
+    <div class="say a" data-cue="ask_say" data-off="-0.15" style="top:1560px;--hold:2.2s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You ask</small>“रमेश का कितना बाकी है?”<em class="tr">How much does Ramesh owe?</em></p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="call ok a left" data-cue="ask_ans" data-off="0" style="left:30px;top:1150px"><b>₹150 बाकी</b><span>250 − 100 = 150 · checked by code</span></div>
+    <div class="say a" data-cue="pdf_say" data-off="-0.15" style="top:1560px;--hold:2.4s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You say</small>“रमेश का PDF बनाओ”<em class="tr">Make Ramesh's PDF bill</em></p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="call mg a right" data-cue="pdf_done" data-off="0" style="right:30px;top:1500px;z-index:25"><b>PDF → WhatsApp</b><span>By voice. No typing.</span></div>
   </section>
 
   <!-- S10 AGENTS -->
@@ -367,7 +368,7 @@ svg.wires path.a { animation-name: draw; animation-duration: 1.2s; animation-tim
     </div>
     <div class="card3 a up" style="top:640px;--f:.06"><div class="ic">🗣️</div><div><b>Sarvam Bulbul voices</b><span>natural Indian voices reply in your language</span></div></div>
     <div class="card3 a up" style="top:920px;--f:.3"><div class="ic">📴</div><div><b>Works with no API key</b><span>offline engine for entries, totals, PDF, Excel</span></div></div>
-    <div class="card3 a up" style="top:1200px;--f:.55"><div class="ic">📍</div><div><b>Pilot: 200 users in Pune</b><span>kirana associations, tailoring classes, self-help groups</span></div></div>
+    <div class="card3 a up" style="top:1200px;--f:.55"><div class="ic">📍</div><div><b>Pilot: 200 businesses in Pune</b><span>shops, tailors, contractors &amp; self-help groups</span></div></div>
     <div class="card3 a up" style="top:1480px;--f:.7"><div class="ic">₹</div><div><b>Free for individuals</b><span>₹99/month for shops that want exports &amp; sync</span></div></div>
   </section>
 
@@ -375,7 +376,7 @@ svg.wires path.a { animation-name: draw; animation-duration: 1.2s; animation-tim
   <section class="scene last" data-i="11">
     <div class="pad a blur" style="top:430px;text-align:center;--at:.2s">
       <h1 class="h1" style="font-size:100px">India runs on voice.</h1>
-      <h1 class="h1 hl" style="font-size:100px;margin-top:14px">Now its notebooks can too.</h1>
+      <h1 class="h1 hl" style="font-size:100px;margin-top:14px">Now its businesses can too.</h1>
     </div>
     <div class="pad a up" style="top:1000px;text-align:center;--f:.35">
       <img class="logo" src="assets/icon.svg" alt="" style="width:170px;height:170px;border-radius:44px">
@@ -391,7 +392,7 @@ svg.wires path.a { animation-name: draw; animation-duration: 1.2s; animation-tim
 
 <script>
 // Scene lengths in seconds (≈ narration clip lengths). Override with ?dur=10,16,...  Links with ?links=...
-const DEFAULT = [10, 16, 18, 12, 9, 18, 20, 20, 12, 18, 14, 9];
+const DEFAULT = [12.7, 10.6, 15, 10.7, 9, 12.7, 16.2, 14.6, 17.4, 18.1, 13.9, 9.7];
 const q = new URLSearchParams(location.search);
 const DUR = (q.get('dur') || '').split(',').map(Number).filter((x) => x > 0);
 const D = DUR.length === DEFAULT.length ? DUR : DEFAULT;
@@ -401,6 +402,14 @@ if (q.get('links')) document.getElementById('links').textContent = q.get('links'
 document.getElementById('stage').style.setProperty('--T', TOTAL);
 document.querySelectorAll('.scene').forEach((el) => {
   const i = +el.dataset.i; el.style.setProperty('--s', starts[i]); el.style.setProperty('--d', D[i]);
+});
+// cue-timed elements: ?cues={"name": seconds-from-scene-start}; data-off shifts it.
+const CUES = JSON.parse(q.get('cues') || '{}');
+const FALLBACK = { books: 0, form: 0, onb_say: 4.6, onb_built: 7.2, biz_say: 2.4, biz_built: 5, ent_say: 2.4, ent_saved: 7.1, ask_say: 1.3, ask_ans: 3.3, pdf_say: 9.4, pdf_done: 12.2, agents: 5.2 };
+document.querySelectorAll('[data-cue]').forEach((el) => {
+  const i = +el.closest('.scene').dataset.i; const name = el.dataset.cue;
+  const t = (name in CUES ? CUES[name] : (FALLBACK[name] || 0)) + +(el.dataset.off || 0);
+  el.style.setProperty('--f', Math.max(0, t) / D[i]);
 });
 // count-up numbers, driven by time
 const counters = [...document.querySelectorAll('[data-count]')].map((el) => {

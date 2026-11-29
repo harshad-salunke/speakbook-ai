@@ -9,6 +9,14 @@ entries, **ask questions**, get **calculations**, **PDF bills**, **Excel** and *
 
 > Built by voice with **Wispr Flow**.
 
+| | |
+|---|---|
+| **Live app** (open on a phone in Chrome) | https://speakbook-ai.onrender.com |
+| **Demo video** (≤ 3 min) | _YouTube link — added at submission_ |
+| **Pitch deck** | [docs/pitch-deck.pdf](docs/pitch-deck.pdf) |
+
+The free Render plan sleeps when idle, so the first open can take about 50 seconds.
+
 ---
 
 ## Run it (one command, no keys)
