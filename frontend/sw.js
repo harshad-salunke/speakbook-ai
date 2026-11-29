@@ -1,5 +1,5 @@
 // SpeakBook AI service worker: app shell works offline (network-first, cache fallback). API calls are never cached.
-const CACHE = 'speakbook-v6';
+const CACHE = 'speakbook-v7';
 const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/voice.js', '/parser.js', '/lexicon.js', '/i18n.js', '/templates.js', '/engine.js',
   '/calc.js', '/dialogue.js', '/icons.js', '/manifest.json', '/icon.svg'];
 

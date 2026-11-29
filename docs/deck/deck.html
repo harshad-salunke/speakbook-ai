@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SpeakBook Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=block" rel="stylesheet">
+<!-- Text-first pitch deck. Build the PDF with: python docs/deck/build_pdf.py -->
+<style>
+@page { size: 1920px 1080px; margin: 0; }
+:root { --night: #0b0f1e; --paper: #f6f5f1; --ink: #0b0f1e; --muted: #5d6278; --marigold: #f5a524; --deep: #c97a00; --indigo: #1e2a6b; --line: #e3dfd3; --ok: #157a52; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #777; }
+.slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: var(--paper); padding: 96px 120px; page-break-after: always; break-after: page; }
+.slide.dark { background: radial-gradient(900px 700px at 90% 0%, rgba(245,165,36,.18), transparent 60%), radial-gradient(1000px 800px at 0% 100%, rgba(46,64,170,.4), transparent 60%), var(--night); color: #f4f1ea; }
+.foot { position: absolute; left: 120px; right: 120px; bottom: 44px; display: flex; justify-content: space-between; font-size: 20px; color: #8d93ad; font-weight: 600; }
+.k { font-size: 24px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--deep); }
+.dark .k { color: var(--marigold); }
+h1 { font-size: 112px; line-height: 1; font-weight: 800; letter-spacing: -.04em; }
+h2 { font-size: 64px; line-height: 1.08; font-weight: 800; letter-spacing: -.03em; margin-top: 18px; max-width: 1500px; }
+.hl { color: var(--deep); } .dark .hl { color: var(--marigold); }
+p, li { font-size: 28px; line-height: 1.45; }
+.sub { font-size: 34px; color: var(--muted); margin-top: 22px; max-width: 1400px; line-height: 1.4; }
+.dark .sub { color: #c4c8d8; }
+.grid { display: grid; gap: 28px; margin-top: 56px; }
+.g3 { grid-template-columns: repeat(3, 1fr); } .g2 { grid-template-columns: 1fr 1fr; } .g4 { grid-template-columns: repeat(4, 1fr); }
+.card { background: #fff; border: 2px solid var(--line); border-radius: 28px; padding: 36px 38px; }
+.dark .card { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.1); }
+.card .n { font-size: 76px; font-weight: 800; letter-spacing: -.04em; color: var(--deep); line-height: 1; }
+.dark .card .n { color: var(--marigold); }
+.card h3 { font-size: 32px; font-weight: 800; margin-bottom: 10px; letter-spacing: -.01em; }
+.card p { font-size: 25px; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+.dark .card p { color: #c4c8d8; }
+.src { font-size: 19px !important; color: #8d93ad !important; margin-top: 12px !important; }
+ul.clean { list-style: none; } ul.clean li { padding-left: 40px; position: relative; margin: 14px 0; }
+ul.clean li::before { content: ""; position: absolute; left: 0; top: 15px; width: 16px; height: 16px; border-radius: 50%; background: var(--marigold); }
+table { width: 100%; border-collapse: collapse; margin-top: 44px; font-size: 24px; background: #fff; border-radius: 24px; overflow: hidden; }
+th { text-align: left; background: var(--night); color: #fff; padding: 20px 26px; font-size: 22px; letter-spacing: .04em; }
+td { padding: 18px 26px; border-top: 2px solid var(--line); vertical-align: top; line-height: 1.4; }
+td b { display: block; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 50px; }
+.step { background: #fff; border: 2px solid var(--line); border-radius: 26px; padding: 30px 34px; }
+.step i { font-style: normal; display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--marigold); font-weight: 800; font-size: 26px; margin-bottom: 14px; }
+.step h3 { font-size: 30px; } .step p { font-size: 24px; color: var(--muted); margin-top: 8px; }
+.q { font-family: "Plus Jakarta Sans", "Noto Sans Devanagari"; font-weight: 700; color: var(--indigo); }
+.shots { position: absolute; right: 110px; top: 150px; display: flex; gap: 26px; }
+.shots img { width: 300px; border-radius: 34px; border: 8px solid #0b0f1e; box-shadow: 0 30px 60px -20px rgba(0,0,0,.45); }
+.logo { width: 130px; height: 130px; border-radius: 34px; }
+.pill { display: inline-block; padding: 12px 26px; border-radius: 99px; border: 2px solid rgba(255,255,255,.2); font-size: 24px; font-weight: 700; margin: 0 12px 12px 0; }
+.flow { display: flex; align-items: center; gap: 22px; margin-top: 50px; }
+.flow .card { flex: 1; } .arrow { font-size: 48px; color: var(--marigold); font-weight: 800; }
+.phase { border-left: 8px solid var(--marigold); }
+</style>
+</head>
+<body>
+
+<!-- 1. TITLE -->
+<section class="slide dark">
+  <img class="logo" src="../video/assets/icon.svg" alt="">
+  <p class="k" style="margin-top:60px">Build for Bharat · India Runs on Voice · Round 2</p>
+  <h1 style="margin-top:24px">SpeakBook <span class="hl">AI</span></h1>
+  <h2 style="font-size:72px;margin-top:26px">Speak your work. <span class="hl">Get your own app.</span></h2>
+  <p class="sub" style="margin-top:34px">A voice-first business notebook for India's small businesses. Say what happened in your language, and a team of AI agents files it, does the maths, answers your questions and makes bills. 13 Indian languages. Works offline with no API key.</p>
+  <div style="margin-top:46px"><span class="pill">Theme: Livelihoods &amp; small business</span><span class="pill">13 languages</span><span class="pill">Multi-agent</span><span class="pill">Built by voice with Wispr Flow</span></div>
+  <div class="foot"><span>SpeakBook AI</span><span>Pitch deck · 30 Nov 2026</span></div>
+</section>
+
+<!-- 2. PROBLEM: scale -->
+<section class="slide">
+  <p class="k">1 · Problem</p>
+  <h2>India's small businesses still run on <span class="hl">paper notebooks</span>, and apps were not built for them.</h2>
+  <div class="grid g3">
+    <div class="card"><div class="n">7.3 cr+</div><h3 style="margin-top:16px">registered MSMEs</h3><p>2.92 crore of them are informal micro-enterprises, brought in through the Udyam Assist Platform. More than 8.7 crore by June 2026.</p><p class="src">Ministry of MSME / PIB, Dec 2025 &amp; Jun 2026</p></div>
+    <div class="card"><div class="n">~1.3 cr</div><h3 style="margin-top:16px">kirana stores</h3><p>They handle about 91% of India's grocery trade, and much of it runs on udhaar written in a khata book.</p><p class="src">Industry estimates; Redseer 2025</p></div>
+    <div class="card"><div class="n">~90%</div><h3 style="margin-top:16px">informal workforce</h3><p>Tailors, contractors, dairy farmers, maids and vendors keep their accounts in a notebook or in their head. e-Shram lists 31+ crore unorganised workers.</p><p class="src">State of Working India; Ministry of Labour, Dec 2025</p></div>
+  </div>
+  <div class="foot"><span>SpeakBook AI</span><span>2</span></div>
+</section>
+
+<!-- 3. PROBLEM: barrier + cost -->
+<section class="slide">
+  <p class="k">1 · Problem: why existing apps fail</p>
+  <h2>The barrier is <span class="hl">typing, forms and English</span>, not smartphones.</h2>
+  <div class="grid g4">
+    <div class="card"><div class="n">10.6%</div><p>of Indians speak English at all (as a first, second or third language).</p><p class="src">Census of India 2011</p></div>
+    <div class="card"><div class="n">98%</div><p>of internet users (870 million) go online in Indian languages.</p><p class="src">IAMAI–Kantar, Internet in India 2024</p></div>
+    <div class="card"><div class="n">1 in 5</div><p>internet users already use voice commands, and voice use is higher in rural India.</p><p class="src">IAMAI–Kantar 2024</p></div>
+    <div class="card"><div class="n">₹30 L cr</div><p>MSME credit gap. Missing or incomplete financial records are a key reason lenders say no.</p><p class="src">SIDBI × Crisil, May 2025</p></div>
+  </div>
+  <ul class="clean" style="margin-top:46px">
+    <li>Ledger apps are <b>single-purpose and form-based</b>: a khata app, a milk app, a labour app. A business that does three things needs three apps.</li>
+    <li>Voice-to-text tools write sentences. They do not <b>understand business entries</b> ("Ramesh ne 100 diye") or do the maths.</li>
+    <li>The real problem is <b>behaviour</b>: people won't stop to fill a form between two customers. They will say one sentence.</li>
+  </ul>
+  <div class="foot"><span>SpeakBook AI</span><span>3</span></div>
+</section>
+
+<!-- 4. SOLUTION -->
+<section class="slide">
+  <p class="k">1 · Solution</p>
+  <h2 style="max-width:1050px">Keep the notebook habit. <span class="hl">Replace the pen with your voice.</span></h2>
+  <ul class="clean" style="margin-top:44px;max-width:1040px">
+    <li><b>Voice onboarding builds your app.</b> Say "Main kirana dukaan chalata hoon" and you get Udhaar, Stock and Sales pages. A contractor gets Labour and Material.</li>
+    <li><b>Speak to log.</b> <span class="q">"Ramesh ne 100 diye aur aaj ki bikri 4500"</span> is filed into two pages at once, with an undo.</li>
+    <li><b>Ask by voice.</b> <span class="q">"Ramesh ka kitna baaki?"</span> → "₹150 बाकी (250 − 100)". The formula is always shown and checked by code.</li>
+    <li><b>Act by voice.</b> PDF bills, Excel, and the hisaab sent on WhatsApp. The phone number is read back digit by digit.</li>
+    <li><b>Talks only when it matters.</b> A chime and a card for saves; a voice for questions and answers (Sarvam Bulbul).</li>
+  </ul>
+  <div class="shots"><img src="../video/assets/12_home.jpg" alt="Home screen"><img src="../video/assets/19_pdf.jpg" alt="PDF bill"></div>
+  <div class="foot"><span>SpeakBook AI</span><span>4</span></div>
+</section>
+
+<!-- 5. HOW IT WORKS -->
+<section class="slide">
+  <p class="k">How it works: the core flow</p>
+  <h2>One tap, then <span class="hl">only voice</span>.</h2>
+  <div class="steps">
+    <div class="step"><i>1</i><h3>Pick a language</h3><p>Tap or say it: Hindi, Marathi, English, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese.</p></div>
+    <div class="step"><i>2</i><h3>Say your work</h3><p>"Aap kya kaam karte hain?" → kirana, construction, tailor, dairy, salon, clinic… or anything else (the AI designs custom pages).</p></div>
+    <div class="step"><i>3</i><h3>Speak entries</h3><p>Mixed Hindi-English, Indian number words ("dhai sau", "paintaalis sau"), several pages in one sentence.</p></div>
+    <div class="step"><i>4</i><h3>Ask questions</h3><p>Balances, totals by day/week/month, milk × rate, man-days × wage, salary pro-rata, all with the working shown.</p></div>
+    <div class="step"><i>5</i><h3>Follow-up questions</h3><p>"Bill banao" → "Kiska? Ramesh, Suresh ya sabka?" → "Ghante ka ya din ka?" The mic opens on its own for the answer.</p></div>
+    <div class="step"><i>6</i><h3>Share</h3><p>PDF in your language's script, Excel export, WhatsApp hisaab. Typing works too, in every browser, through the same pipeline.</p></div>
+  </div>
+  <div class="foot"><span>SpeakBook AI</span><span>5</span></div>
+</section>
+
+<!-- 6. ARCHITECTURE -->
+<section class="slide dark">
+  <p class="k">Under the hood</p>
+  <h2>A team of AI agents behind one voice, with <span class="hl">code checking every rupee</span>.</h2>
+  <div class="flow">
+    <div class="card"><h3>🎙 Voice in</h3><p>Browser speech recognition (Chrome / Android), 13 language locales. Typing uses the same pipeline.</p></div>
+    <span class="arrow">→</span>
+    <div class="card" style="border-color:var(--marigold)"><h3>Router</h3><p>Decides what you meant: log, ask, plan, build a page, report.</p></div>
+    <span class="arrow">→</span>
+    <div class="card"><h3>Specialists</h3><p><b>Scribe</b> files entries · <b>Analyst</b> answers with verified maths · <b>Planner</b> reminders · <b>Architect</b> new pages</p></div>
+    <span class="arrow">→</span>
+    <div class="card"><h3>🔊 Voice out</h3><p>Sarvam Bulbul v3 → free neural voices → browser TTS. Audio is cached, so a sentence is paid for only once.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:40px">
+    <div class="card"><h3>Offline rules engine</h3><p>Our own multilingual parser + dialogue manager handles the core flow with <b>zero keys</b>. AI is used only when it adds value.</p></div>
+    <div class="card"><h3>Maths never by AI</h3><p>Totals, balances and bills are computed by our code and re-checked. Each PDF prints the formula.</p></div>
+    <div class="card"><h3>One container</h3><p>FastAPI + SQLite + PDF/Excel in one Docker image. <span style="font-family:monospace">docker compose up</span> starts it on port 3000.</p></div>
+  </div>
+  <div class="foot"><span>SpeakBook AI</span><span>6</span></div>
+</section>
+
+<!-- 7. WHO + HOW MANY -->
+<section class="slide">
+  <p class="k">2 · Who it is for, and how many</p>
+  <h2>Anyone who runs their work on a notebook. <span class="hl">Crores of people.</span></h2>
+  <table>
+    <tr><th style="width:26%">Segment</th><th style="width:22%">How many</th><th>What SpeakBook does for them</th></tr>
+    <tr><td><b>Kirana &amp; small shops</b></td><td>~1.3 crore stores</td><td>Udhaar khata, daily sales, stock, "kitna baaki", WhatsApp hisaab</td></tr>
+    <tr><td><b>Tailors &amp; boutiques</b></td><td>~1.2 crore tailors (PLFS 2023-24)</td><td>Orders, measurements, delivery dates, advance and balance</td></tr>
+    <tr><td><b>Construction contractors</b></td><td>Lakhs of contractors and site supervisors</td><td>Labour attendance × wage, material, weekly labour bills</td></tr>
+    <tr><td><b>Dairy farmers &amp; milk centres</b></td><td>Crores of dairy households</td><td>Farmer-wise litres, fat, rate, monthly statements</td></tr>
+    <tr><td><b>Any micro-enterprise</b></td><td>7.3 crore+ registered MSMEs</td><td>Salon, clinic, transport, tuition: the Architect agent designs the pages from one sentence</td></tr>
+  </table>
+  <p style="margin-top:34px;font-size:28px"><b>First market:</b> Maharashtra + the Hindi belt (Hindi, Marathi). The other 11 languages are already supported.</p>
+  <div class="foot"><span>SpeakBook AI</span><span>7</span></div>
+</section>
+
+<!-- 8. DEPENDENCIES -->
+<section class="slide">
+  <p class="k">3 · What it depends on, and what happens if it gets costly or stops</p>
+  <h2 style="font-size:56px">No single vendor can stop the core flow.</h2>
+  <table>
+    <tr><th style="width:20%">Dependency</th><th style="width:30%">Used for</th><th>If it gets costly or stops working</th></tr>
+    <tr><td><b>Browser speech recognition</b> (Google, Chrome/Android)</td><td>Speech → text, free</td><td>Typing works now in the same pipeline. Swap to Sarvam Saaras, Bhashini or open-source Whisper / IndicConformer.</td></tr>
+    <tr><td><b>Sarvam AI Bulbul v3</b> (optional key)</td><td>Natural Indian voices</td><td>Automatic fallback: free Microsoft neural voices (edge-tts) → gTTS → the browser's own voice. Audio is cached on disk.</td></tr>
+    <tr><td><b>Google Gemini</b> (optional key, free tier)</td><td>Agents: long sentences, custom businesses, free-form questions</td><td>The offline rules engine runs the core flow with no key; the UI says "AI key not set". Models rotate across a pool to stay inside rate limits. Replaceable by open models (Llama, Sarvam-M).</td></tr>
+    <tr><td><b>Hosting</b></td><td>One Docker container, SQLite</td><td>Runs on any VPS or on-premise; no managed database, no lock-in.</td></tr>
+    <tr><td><b>WhatsApp</b></td><td>Sharing bills</td><td>Uses a public wa.me link, not a paid API. PDF download and Excel always work.</td></tr>
+  </table>
+  <div class="foot"><span>SpeakBook AI</span><span>8</span></div>
+</section>
+
+<!-- 9. LAUNCH PLAN -->
+<section class="slide">
+  <p class="k">4 · Launch plan</p>
+  <h2>Start with 200 users in Pune, then <span class="hl">grow one business type at a time</span>.</h2>
+  <div class="grid g3">
+    <div class="card phase"><h3>Month 0–2 · Pilot</h3><p>200 users in Pune, reached through kirana associations, tailoring classes, self-help groups (SHGs) and construction suppliers. Onboarding in person and on WhatsApp.</p></div>
+    <div class="card phase"><h3>Month 3–6 · Spread</h3><p>WhatsApp-first sharing: one link, and the app sets itself up by voice in under a minute. Then Hindi-belt cities, with partners such as distributors and SHG federations.</p></div>
+    <div class="card phase"><h3>Month 6–12 · Scale</h3><p>New business templates every month (config, not code). An Android app with offline speech. UPI payment reminders.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:28px">
+    <div class="card"><h3>Pricing</h3><p><b>Free</b> for individuals. <b>₹99/month</b> for shops that want Excel/GST exports, multi-device sync and premium voices. Later: records-based credit reports for lenders, with the user's consent.</p></div>
+    <div class="card"><h3>Success metrics</h3><p>Onboarding completion ≥ 90% · entry accuracy ≥ 95% · under 10 s per entry · week-4 retention ≥ 40% · 3+ entries a day per active user.</p></div>
+  </div>
+  <div class="foot"><span>SpeakBook AI</span><span>9</span></div>
+</section>
+
+<!-- 10. WHY NOW / ROADMAP -->
+<section class="slide dark">
+  <p class="k">Why now · Roadmap</p>
+  <h2>India already talks to its phones. <span class="hl">Its business tools should listen.</span></h2>
+  <div class="grid g2">
+    <div class="card"><h3>Why now</h3><p>958 million internet users, 57% of them rural (IAMAI 2025). Indian-language voice AI (Sarvam, Bhashini) is now good and cheap. UPI made small merchants digital for payments, but not for records.</p></div>
+    <div class="card"><h3>What's next</h3><p>Android app on the same API · offline speech recognition · more dialects · GST-ready bills · UPI reminders on WhatsApp · consent-based credit history from your own records.</p></div>
+  </div>
+  <p class="sub" style="margin-top:50px">Built during the hackathon by voice, with <b style="color:#fff">Wispr Flow</b>. Open source: run it with <span style="font-family:monospace;color:#fff">docker compose up</span>.</p>
+  <div class="foot"><span>SpeakBook AI</span><span>10</span></div>
+</section>
+
+<!-- 11. SOURCES -->
+<section class="slide">
+  <p class="k">Sources</p>
+  <h2 style="font-size:52px">Every number in this deck and the demo video</h2>
+  <ul class="clean" style="margin-top:36px">
+    <li style="font-size:23px">MSMEs 7.3 crore+ (Dec 2025), 2.92 crore informal via Udyam Assist; 8.7 crore by June 2026: Ministry of MSME year-end review / PIB · pib.gov.in/PressReleasePage.aspx?PRID=2204042</li>
+    <li style="font-size:23px">Kirana ~1.3 crore stores, 91% of grocery: industry estimates (Business Standard, Outlook Business); Redseer, "Why India's mass grocery still leans on kirana stores", 2025</li>
+    <li style="font-size:23px">Informal workforce ~90%: Azim Premji University, State of Working India 2021; e-Shram 31.38 crore registrations: Ministry of Labour, Parliament reply, Dec 2025</li>
+    <li style="font-size:23px">English speakers 10.6% (first + second + third language): Census of India 2011, language tables</li>
+    <li style="font-size:23px">98% of internet users use Indian languages; 1 in 5 use voice commands: IAMAI–Kantar, Internet in India 2024 · iamai.in</li>
+    <li style="font-size:23px">958 million internet users, 57% rural: IAMAI–Kantar, Internet in India 2025 (Jan 2026)</li>
+    <li style="font-size:23px">₹30 lakh crore MSME credit gap; incomplete records a key barrier: SIDBI × Crisil MSME report, May 2025 · sidbi.in</li>
+    <li style="font-size:23px">1.2 crore tailors: Periodic Labour Force Survey (PLFS) 2023-24</li>
+  </ul>
+  <div class="foot"><span>SpeakBook AI</span><span>11</span></div>
+</section>
+</body>
+</html>

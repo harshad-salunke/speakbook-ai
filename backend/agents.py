@@ -303,6 +303,8 @@ def run(device_id: str, text: str, lang: str, hist: list | None = None) -> dict:
     # log
     t0 = time.time()
     s = scribe(text, lang, ws, hist)
+    if isinstance(s, list):  # the model sometimes returns the bare entries array instead of the object
+        s = {"entries": [e for e in s if isinstance(e, dict)]}
     step("scribe", "understood", t0)
     if s.get("ask_back"):
         res.update(say=s["ask_back"], speak=True, ask=True)

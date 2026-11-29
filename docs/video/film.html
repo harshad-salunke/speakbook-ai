@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SpeakBook Film</title>
+<meta name="viewport" content="width=1080">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&family=Kalam:wght@400;700&family=Noto+Sans+Tamil:wght@600&family=Noto+Sans+Bengali:wght@600&family=Noto+Sans+Telugu:wght@600&family=Noto+Sans+Gujarati:wght@600&family=Noto+Sans+Kannada:wght@600&family=Noto+Sans+Gurmukhi:wght@600&family=Noto+Sans+Malayalam:wght@600&family=Noto+Sans+Oriya:wght@600&family=Noto+Naskh+Arabic:wght@600&display=block" rel="stylesheet">
+<!--
+  SpeakBook AI — demo film. 1080×1920 (phone format).
+  Every animation is a CSS animation whose delay is computed from the scene start (--s) and length (--d), in seconds.
+  Scene lengths come from ?dur=10,16,... (narration clip lengths) or the defaults below.
+  ?render=1 pauses everything; the renderer calls window.seek(t) for each frame.
+-->
+<style>
+:root {
+  --night: #0b0f1e; --night-2: #121833; --ink: #0b0f1e; --paper: #fbf6ec;
+  --marigold: #f5a524; --marigold-deep: #c97a00; --indigo: #1e2a6b; --ok: #1fb37a; --danger: #e5484d;
+  --text: #f4f1ea; --muted: #a3a8bf;
+  --font: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+body { font-family: var(--font); color: var(--text); -webkit-font-smoothing: antialiased; }
+
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: radial-gradient(900px 700px at 85% 8%, rgba(245,165,36,.16), transparent 60%),
+              radial-gradient(900px 900px at 0% 100%, rgba(46,64,170,.35), transparent 60%), var(--night); }
+.glow { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .5; }
+.g1 { width: 520px; height: 520px; background: #f5a52455; left: -160px; top: 300px; animation: drift 40s ease-in-out infinite alternate; }
+.g2 { width: 620px; height: 620px; background: #2e40aa66; right: -220px; top: 1100px; animation: drift 52s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translate(180px, -260px) scale(1.2); } }
+.grain { position: absolute; inset: 0; opacity: .06; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---------- timeline primitives ---------- */
+.scene { position: absolute; inset: 0; opacity: 0; visibility: hidden;
+  animation: sceneIn .7s ease both, sceneOut .6s ease forwards;
+  animation-delay: calc(var(--s) * 1s), calc((var(--s) + var(--d)) * 1s - .6s); }
+@keyframes sceneIn { 0% { opacity: 0; visibility: visible; } 100% { opacity: 1; visibility: visible; } }
+@keyframes sceneOut { 0% { opacity: 1; visibility: visible; } 99% { opacity: 0; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+.scene.last { animation: sceneIn .7s ease both; animation-delay: calc(var(--s) * 1s); }
+
+/* .a = animated element. --f: fraction of scene, --at: extra seconds */
+.a { animation-duration: .8s; animation-fill-mode: both; animation-timing-function: cubic-bezier(.2,.8,.2,1);
+  animation-delay: calc((var(--s) + var(--d) * var(--f, 0)) * 1s + var(--at, 0s)); }
+.up { animation-name: up; } @keyframes up { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+.fade { animation-name: fade; } @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.pop { animation-name: pop; animation-timing-function: cubic-bezier(.3,1.6,.5,1); } @keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.left { animation-name: left; } @keyframes left { from { opacity: 0; transform: translateX(-90px); } to { opacity: 1; transform: none; } }
+.right { animation-name: right; } @keyframes right { from { opacity: 0; transform: translateX(90px); } to { opacity: 1; transform: none; } }
+.wipe { animation-name: wipe; animation-duration: 1.1s; animation-timing-function: ease-out; }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.blur { animation-name: blurIn; animation-duration: 1.1s; } @keyframes blurIn { from { opacity: 0; filter: blur(24px); transform: scale(1.08); } to { opacity: 1; filter: none; transform: none; } }
+
+/* ---------- type ---------- */
+.kicker { font-size: 30px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--marigold); }
+.h1 { font-size: 92px; line-height: 1.02; font-weight: 800; letter-spacing: -.035em; }
+.h2 { font-size: 68px; line-height: 1.06; font-weight: 800; letter-spacing: -.03em; }
+.lead { font-size: 38px; line-height: 1.35; color: #d9dbe6; font-weight: 500; }
+.hl { color: var(--marigold); }
+.src { font-size: 22px; color: #8d93ad; font-weight: 500; }
+.pad { position: absolute; left: 84px; right: 84px; }
+
+/* ---------- phone ---------- */
+.phone { position: absolute; left: 50%; top: 520px; width: 600px; height: 1298px; margin-left: -300px; border-radius: 86px;
+  background: #05070f; padding: 18px; box-shadow: 0 0 0 3px #2a3150, 0 60px 120px -30px rgba(0,0,0,.8), 0 0 140px rgba(245,165,36,.14); }
+.phone .screen { position: relative; width: 100%; height: 100%; border-radius: 70px; overflow: hidden; background: #f6f5f1; }
+.phone .screen img { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; width: 100%; height: calc(100% - 52px); object-fit: cover; object-position: top; }
+.sbar { position: absolute; top: 0; left: 0; right: 0; height: 52px; background: #f6f5f1; display: flex; align-items: center; justify-content: space-between; padding: 6px 44px 0; z-index: 7; color: #0b0f1e; font-size: 22px; }
+.sbar b { font-weight: 800; } .sbar span { font-size: 18px; letter-spacing: 2px; }
+.sbar i { position: absolute; left: 50%; top: 10px; width: 120px; height: 34px; margin-left: -60px; background: #05070f; border-radius: 20px; }
+.phone .notch { position: absolute; top: 34px; left: 50%; width: 150px; height: 40px; margin-left: -75px; background: #05070f; border-radius: 24px; z-index: 5; }
+.phone.in { animation: phoneIn 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--s) * 1s + .2s); }
+@keyframes phoneIn { from { opacity: 0; transform: translateY(240px) scale(.92); } to { opacity: 1; transform: none; } }
+.scr { animation-name: scr; animation-duration: .55s; } @keyframes scr { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+/* tap ripple, positioned in % of the screen */
+.tap { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 6px solid var(--marigold); z-index: 6; opacity: 0;
+  animation-name: tap; animation-duration: .9s; animation-fill-mode: forwards; }
+@keyframes tap { 0% { opacity: 0; transform: scale(.2); } 20% { opacity: 1; } 100% { opacity: 0; transform: scale(1.3); } }
+
+/* spoken line bubble */
+.say { position: absolute; left: 70px; right: 70px; z-index: 20; display: flex; align-items: center; gap: 26px; padding: 30px 38px;
+  border-radius: 40px; background: rgba(15,20,42,.92); border: 2px solid rgba(245,165,36,.55); backdrop-filter: blur(10px);
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); opacity: 0;
+  animation-name: say; animation-duration: var(--hold, 3.4s); animation-fill-mode: forwards; animation-timing-function: linear; }
+@keyframes say { 0% { opacity: 0; transform: translateY(40px) scale(.96); } 10% { opacity: 1; transform: none; } 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-20px); } }
+.say .mic { flex: none; width: 92px; height: 92px; border-radius: 50%; background: var(--marigold); display: grid; place-items: center; box-shadow: 0 0 0 0 rgba(245,165,36,.6); animation: ring 1.2s ease-out infinite; }
+@keyframes ring { to { box-shadow: 0 0 0 26px rgba(245,165,36,0); } }
+.say .mic svg { width: 44px; height: 44px; }
+.say .t { font-size: 40px; font-weight: 700; line-height: 1.25; font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif; }
+.say .t small { display: block; font-size: 24px; color: var(--muted); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+.wave { display: flex; gap: 6px; align-items: center; height: 44px; margin-left: auto; }
+.wave i { width: 7px; border-radius: 4px; background: var(--marigold); animation: wv .9s ease-in-out infinite alternate; }
+.wave i:nth-child(1){height:30%;animation-delay:-.1s}.wave i:nth-child(2){height:80%;animation-delay:-.5s}.wave i:nth-child(3){height:55%;animation-delay:-.3s}
+.wave i:nth-child(4){height:100%;animation-delay:-.7s}.wave i:nth-child(5){height:40%;animation-delay:-.2s}
+@keyframes wv { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+
+/* callout card next to the phone */
+.call { position: absolute; z-index: 15; padding: 26px 32px; border-radius: 30px; background: #fff; color: var(--ink); box-shadow: 0 30px 70px -20px rgba(0,0,0,.6); }
+.call b { display: block; font-size: 46px; font-weight: 800; letter-spacing: -.02em; }
+.call span { font-size: 26px; color: #5b6075; font-weight: 600; }
+.call.ok { border-left: 12px solid var(--ok); } .call.mg { border-left: 12px solid var(--marigold); }
+
+/* top caption for demo scenes */
+.cap { position: absolute; top: 130px; left: 84px; right: 84px; }
+.cap .h2 { font-size: 72px; }
+.step { display: inline-flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 700; color: var(--night); background: var(--marigold); padding: 10px 22px; border-radius: 99px; margin-bottom: 26px; }
+
+/* ---------- S1 notebook ---------- */
+.book { position: absolute; left: 130px; top: 660px; width: 820px; height: 900px; background: var(--paper); border-radius: 18px 30px 30px 18px;
+  transform: rotate(-4deg); box-shadow: 0 50px 120px -30px rgba(0,0,0,.8), inset 26px 0 0 #e9dfc8;
+  background-image: repeating-linear-gradient(transparent 0 78px, #c9d6ee 78px 80px); background-position: 0 150px; }
+.book::before { content: ""; position: absolute; left: 110px; top: 0; bottom: 0; width: 3px; background: #e9a3a3; }
+.book .hd { position: absolute; top: 50px; left: 140px; font: 700 54px "Kalam", cursive; color: #26324f; }
+.book .ln { position: absolute; left: 140px; right: 40px; font: 400 50px/1 "Kalam", cursive; color: #1d2b6b; display: flex; justify-content: space-between; }
+.book .ln em { font-style: normal; color: #b3261e; }
+.scrib { position: absolute; left: 130px; right: 90px; height: 10px; background: #b3261e; border-radius: 6px; transform: rotate(-2deg); transform-origin: left; }
+.scrib.a { animation-name: strike; animation-duration: .5s; } @keyframes strike { from { transform: rotate(-2deg) scaleX(0); } to { transform: rotate(-2deg) scaleX(1); } }
+.coffee { position: absolute; right: 70px; bottom: 120px; width: 190px; height: 190px; border-radius: 50%; border: 16px solid rgba(120,72,30,.22); }
+
+/* ---------- stats ---------- */
+.stat { position: absolute; left: 84px; right: 84px; padding: 44px 48px; border-radius: 40px; background: rgba(255,255,255,.05); border: 2px solid rgba(255,255,255,.09); }
+.stat .n { font-size: 132px; font-weight: 800; letter-spacing: -.05em; line-height: .95; color: var(--marigold); font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 40px; font-weight: 600; margin-top: 14px; line-height: 1.25; }
+.stat .src { margin-top: 14px; }
+
+/* form mock */
+.form { position: absolute; left: 150px; right: 150px; top: 520px; padding: 46px; border-radius: 34px; background: #fff; color: #222; box-shadow: 0 40px 100px -30px #000; }
+.form h4 { font-size: 36px; margin-bottom: 26px; color: #1d2240; }
+.fld { margin-bottom: 22px; } .fld p { font-size: 24px; color: #6b7085; font-weight: 600; margin-bottom: 8px; }
+.fld div { height: 70px; border-radius: 14px; border: 3px solid #d8dbe6; font-size: 30px; padding: 16px 20px; color: #9aa0b5; }
+.fld.err div { border-color: var(--danger); } .fld.err small { color: var(--danger); font-size: 22px; font-weight: 700; }
+.btnx { height: 78px; border-radius: 16px; background: #c9ccd8; color: #fff; font-size: 30px; font-weight: 800; display: grid; place-items: center; }
+.xmark { position: absolute; left: 50%; top: 790px; width: 360px; height: 360px; margin-left: -180px; border-radius: 50%; background: var(--danger);
+  display: grid; place-items: center; box-shadow: 0 0 0 26px rgba(229,72,77,.25); }
+.xmark svg { width: 190px; }
+
+/* language chips cloud */
+.chips { position: absolute; left: 60px; right: 60px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.chip { padding: 20px 34px; border-radius: 99px; background: rgba(255,255,255,.07); border: 2px solid rgba(255,255,255,.12); font-size: 42px; font-weight: 600; }
+.chip:nth-child(3n) { border-color: rgba(245,165,36,.6); }
+
+.logo { width: 220px; height: 220px; border-radius: 56px; }
+
+/* agents diagram */
+.node { position: absolute; width: 400px; padding: 30px 32px; border-radius: 32px; background: rgba(255,255,255,.06); border: 2px solid rgba(255,255,255,.14); }
+.node b { display: block; font-size: 42px; font-weight: 800; } .node span { font-size: 27px; color: #c4c8d8; line-height: 1.3; display: block; margin-top: 8px; }
+.node.router { left: 290px; width: 500px; text-align: center; border-color: var(--marigold); background: rgba(245,165,36,.12); }
+.node .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--marigold); display: inline-block; margin-right: 12px; vertical-align: 4px; }
+svg.wires path { fill: none; stroke: var(--marigold); stroke-width: 5; stroke-dasharray: 700; stroke-dashoffset: 700; opacity: .8; }
+svg.wires path.a { animation-name: draw; animation-duration: 1.2s; animation-timing-function: ease-in-out; } @keyframes draw { to { stroke-dashoffset: 0; } }
+.pulse { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 0 30px 10px var(--marigold); opacity: 0; offset-rotate: 0deg; }
+.pulse.a { animation-name: travel; animation-duration: 1.6s; animation-timing-function: ease-in-out; animation-iteration-count: 3; animation-fill-mode: none; }
+@keyframes travel { 0% { offset-distance: 0%; opacity: 1; } 100% { offset-distance: 100%; opacity: 1; } }
+
+.card3 { position: absolute; left: 84px; right: 84px; padding: 40px 44px; border-radius: 36px; background: rgba(255,255,255,.06); border: 2px solid rgba(255,255,255,.1); display: flex; gap: 34px; align-items: center; }
+.card3 .ic { flex: none; width: 120px; height: 120px; border-radius: 30px; background: rgba(245,165,36,.16); display: grid; place-items: center; font-size: 64px; }
+.card3 b { font-size: 44px; display: block; font-weight: 800; letter-spacing: -.02em; } .card3 span { font-size: 30px; color: #c4c8d8; line-height: 1.3; display: block; margin-top: 6px; }
+
+.persona { position: absolute; padding: 18px 30px; border-radius: 99px; background: #fff; color: var(--ink); font-size: 34px; font-weight: 700; box-shadow: 0 20px 50px -15px #000; z-index: 12; }
+
+/* chrome */
+#brand { position: absolute; left: 84px; top: 56px; display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 800; z-index: 50; opacity: .95; }
+#brand img { width: 50px; height: 50px; border-radius: 14px; }
+#tag { position: absolute; right: 84px; top: 64px; font-size: 24px; font-weight: 700; color: var(--muted); letter-spacing: .06em; z-index: 50; }
+#bar { position: absolute; left: 0; bottom: 0; height: 10px; width: 100%; background: var(--marigold); transform-origin: left; z-index: 50;
+  animation: bar linear both; animation-duration: calc(var(--T) * 1s); } @keyframes bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div id="brand"><img src="assets/icon.svg" alt="">SpeakBook AI</div>
+  <div id="tag">BUILD FOR BHARAT · LIVELIHOODS</div>
+
+  <!-- S1 HOOK: the paper notebook -->
+  <section class="scene" data-i="0">
+    <div class="pad" style="top:180px">
+      <p class="kicker a fade" style="--at:.3s">Pune · 8:40 am</p>
+      <h1 class="h1 a up" style="--at:.6s;margin-top:24px">This is Ramesh's<br><span class="hl">notebook.</span></h1>
+    </div>
+    <div class="book a up" style="--at:.4s">
+      <div class="hd">उधार खाता — नवंबर</div>
+      <div class="ln a wipe" style="top:238px;--f:.18">रमेश <em>₹250</em></div>
+      <div class="ln a wipe" style="top:318px;--f:.26">सुरेश दूध 2 ली. <em>₹120</em></div>
+      <div class="ln a wipe" style="top:398px;--f:.34">बिक्री (आज) <em>₹4500</em></div>
+      <div class="ln a wipe" style="top:478px;--f:.42">रमेश जमा <em>₹100?</em></div>
+      <div class="scrib a" style="top:500px;--f:.55"></div>
+      <div class="ln a wipe" style="top:558px;--f:.6">मीना — ?? <em>₹ ...</em></div>
+      <div class="coffee"></div>
+    </div>
+    <div class="pad a up" style="top:1640px;--f:.72"><p class="lead" style="font-size:44px">Every udhaar. Every sale. <b class="hl">On paper.</b><br>And Ramesh is not alone.</p></div>
+  </section>
+
+  <!-- S2 SCALE -->
+  <section class="scene" data-i="1">
+    <div class="pad" style="top:170px">
+      <p class="kicker a fade">The scale</p>
+      <h2 class="h2 a up" style="--at:.2s;margin-top:20px">India's economy runs on <span class="hl">small notebooks.</span></h2>
+    </div>
+    <div class="stat a up" style="top:560px;--f:.08">
+      <div class="n" data-count="7.3" data-dec="1" data-suffix=" cr+" data-f=".08"></div>
+      <div class="l">registered small businesses (MSMEs)</div><div class="src">Udyam portal, Ministry of MSME · Dec 2025</div>
+    </div>
+    <div class="stat a up" style="top:960px;--f:.3">
+      <div class="n" data-count="1.3" data-dec="1" data-suffix=" cr" data-f=".3"></div>
+      <div class="l">kirana stores — 91% of India's grocery</div><div class="src">Redseer / industry estimates · 2025</div>
+    </div>
+    <div class="stat a up" style="top:1360px;--f:.52">
+      <div class="n" data-count="90" data-suffix="%" data-f=".52"></div>
+      <div class="l">of workers are in the informal economy</div><div class="src">State of Working India / Economic Survey</div>
+    </div>
+  </section>
+
+  <!-- S3 BARRIER -->
+  <section class="scene" data-i="2">
+    <div class="pad" style="top:170px">
+      <p class="kicker a fade">The barrier</p>
+      <h2 class="h2 a up" style="--at:.2s;margin-top:20px">Apps ask you to <span class="hl">type, fill forms</span> and read English.</h2>
+    </div>
+    <div class="form a up" style="--at:.6s">
+      <h4>New Customer Entry</h4>
+      <div class="fld"><p>Customer Name *</p><div>Enter full name</div></div>
+      <div class="fld err"><p>Amount (INR) *</p><div>Rs. 250|</div><small>Invalid amount format</small></div>
+      <div class="fld"><p>Transaction Type *</p><div>Select…</div></div>
+      <div class="btnx">SUBMIT</div>
+    </div>
+    <div class="xmark a pop" style="--f:.26"><svg viewBox="0 0 100 100"><path d="M25 25L75 75M75 25L25 75" stroke="#fff" stroke-width="14" stroke-linecap="round"/></svg></div>
+    <div class="stat a up" style="top:1280px;--f:.4;padding:34px 44px">
+      <div class="n" style="font-size:96px" data-count="10.6" data-dec="1" data-suffix="%" data-f=".4"></div>
+      <div class="l" style="font-size:34px">of Indians speak English at all</div><div class="src">Census of India 2011</div>
+    </div>
+    <div class="stat a up" style="top:1580px;--f:.62;padding:34px 44px">
+      <div class="n" style="font-size:96px" data-count="98" data-suffix="%" data-f=".62"></div>
+      <div class="l" style="font-size:34px">of internet users go online in Indian languages · 1 in 5 already use voice</div><div class="src">IAMAI–Kantar, Internet in India 2024</div>
+    </div>
+  </section>
+
+  <!-- S4 COST -->
+  <section class="scene" data-i="3">
+    <div class="pad" style="top:200px">
+      <p class="kicker a fade">The cost</p>
+      <h2 class="h2 a up" style="--at:.2s;margin-top:20px">No records.<br><span class="hl">No credit.</span></h2>
+    </div>
+    <div class="pad a blur" style="top:760px;--f:.15;text-align:center">
+      <div style="font-size:200px;font-weight:800;letter-spacing:-.06em;line-height:1;color:var(--marigold)">₹<span data-count="30" data-f=".15"></span><span style="font-size:110px"> lakh cr</span></div>
+      <p class="lead" style="margin-top:30px;font-size:44px">credit gap for Indian small businesses</p>
+      <p class="src" style="margin-top:16px;font-size:26px">SIDBI × Crisil MSME credit study · May 2025</p>
+    </div>
+    <div class="card3 a up" style="top:1360px;--f:.5"><div class="ic">📒</div><div><b>Missing financial records</b><span>one of the biggest reasons lenders say no, according to SIDBI.</span></div></div>
+  </section>
+
+  <!-- S5 SOLUTION -->
+  <section class="scene" data-i="4">
+    <div class="pad a blur" style="top:420px;text-align:center;--at:.2s">
+      <img class="logo" src="assets/icon.svg" alt="">
+      <h1 class="h1" style="margin-top:50px;font-size:110px">SpeakBook <span class="hl">AI</span></h1>
+      <p class="lead" style="margin-top:26px;font-size:50px;font-weight:700;color:#fff">Speak your work.<br>Get your own app.</p>
+    </div>
+    <div class="chips" style="top:1250px">
+      <span class="chip a pop" style="--f:.3">हिंदी</span><span class="chip a pop" style="--f:.33">मराठी</span><span class="chip a pop" style="--f:.36">English</span>
+      <span class="chip a pop" style="--f:.39;font-family:'Noto Sans Bengali'">বাংলা</span><span class="chip a pop" style="--f:.42;font-family:'Noto Sans Tamil'">தமிழ்</span>
+      <span class="chip a pop" style="--f:.45;font-family:'Noto Sans Telugu'">తెలుగు</span><span class="chip a pop" style="--f:.48;font-family:'Noto Sans Kannada'">ಕನ್ನಡ</span>
+      <span class="chip a pop" style="--f:.51;font-family:'Noto Sans Malayalam'">മലയാളം</span><span class="chip a pop" style="--f:.54;font-family:'Noto Sans Gujarati'">ગુજરાતી</span>
+      <span class="chip a pop" style="--f:.57;font-family:'Noto Sans Gurmukhi'">ਪੰਜਾਬੀ</span><span class="chip a pop" style="--f:.6;font-family:'Noto Sans Oriya'">ଓଡ଼ିଆ</span>
+      <span class="chip a pop" style="--f:.63;font-family:'Noto Naskh Arabic'">اردو</span><span class="chip a pop" style="--f:.66;font-family:'Noto Sans Bengali'">অসমীয়া</span>
+    </div>
+    <p class="pad a fade src" style="top:1700px;text-align:center;font-size:30px;--f:.7">13 Indian languages · voice-first · works offline</p>
+  </section>
+
+  <!-- S6 ONBOARDING (real app screens) -->
+  <section class="scene" data-i="5">
+    <div class="cap"><span class="step a fade">① SET UP</span><h2 class="h2 a up" style="--at:.15s">One tap. <span class="hl">Then just speak.</span></h2></div>
+    <div class="phone in"><div class="screen"><div class="sbar"><b>9:41</b><i></i><span>▂▄▆ ᯤ ▮</span></div>
+      <img src="assets/01_welcome.jpg" alt="">
+      <span class="tap a" style="left:50%;top:73.5%;--f:.08"></span>
+      <img class="a scr" style="--f:.12" src="assets/02_lang.jpg" alt="">
+      <span class="tap a" style="left:27%;top:43.5%;--f:.18"></span>
+      <img class="a scr" style="--f:.2" src="assets/03_lang_hi.jpg" alt="">
+      <span class="tap a" style="left:68%;top:94.6%;--f:.25"></span>
+      <img class="a scr" style="--f:.28" src="assets/04_role.jpg" alt="">
+      <img class="a scr" style="--f:.52" src="assets/05_role_kirana.jpg" alt="">
+      <span class="tap a" style="left:68%;top:94.6%;--f:.58"></span>
+      <img class="a scr" style="--f:.61" src="assets/07_name_filled.jpg" alt="">
+      <img class="a scr" style="--f:.72" src="assets/08_build0.jpg" alt="">
+      <img class="a scr" style="--f:.84" src="assets/12_home.jpg" alt="">
+    </div></div>
+    <div class="say a" style="top:1580px;--f:.32;--hold:3.8s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You say</small>“Main kirana dukaan chalata hoon”</p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="call mg a right" style="right:40px;top:1220px;--f:.76"><b>App built ✓</b><span>Udhaar · Stock · Sales</span></div>
+  </section>
+
+  <!-- S7 SPEAK ENTRIES -->
+  <section class="scene" data-i="6">
+    <div class="cap"><span class="step a fade">② SPEAK</span><h2 class="h2 a up" style="--at:.15s">Say it. <span class="hl">It's saved.</span></h2></div>
+    <div class="phone in"><div class="screen"><div class="sbar"><b>9:41</b><i></i><span>▂▄▆ ᯤ ▮</span></div>
+      <img src="assets/12_home.jpg" alt="">
+      <img class="a scr" style="--f:.2" src="assets/13_e1_confirm.jpg" alt="">
+      <img class="a scr" style="--f:.6" src="assets/16_e2_saved.jpg" alt="">
+    </div></div>
+    <div class="say a" style="top:1580px;--f:.04;--hold:3.4s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You say</small>“Ramesh ko 250 udhaar diya”</p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="call ok a left" style="left:40px;top:1180px;--f:.24"><b>₹250 उधार ✓</b><span>Saved · Undo anytime</span></div>
+    <div class="say a" style="top:1580px;--f:.42;--hold:4.2s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>One sentence, two pages</small>“Ramesh ne 100 diye aur aaj ki bikri 4500”</p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="call mg a right" style="right:40px;top:860px;--f:.66"><b>₹100 जमा</b><span>→ Udhaar page</span></div>
+    <div class="call mg a right" style="right:40px;top:1060px;--f:.72"><b>₹4,500 बिक्री</b><span>→ Sales page</span></div>
+  </section>
+
+  <!-- S8 ASK & ACT -->
+  <section class="scene" data-i="7">
+    <div class="cap"><span class="step a fade">③ ASK &amp; ACT</span><h2 class="h2 a up" style="--at:.15s">Ask anything. <span class="hl">Maths shown.</span></h2></div>
+    <div class="phone in"><div class="screen"><div class="sbar"><b>9:41</b><i></i><span>▂▄▆ ᯤ ▮</span></div>
+      <img src="assets/16_e2_saved.jpg" alt="">
+      <img class="a scr" style="--f:.18" src="assets/17_ask.jpg" alt="">
+      <img class="a scr" style="--f:.56" src="assets/19_pdf.jpg" alt="">
+      <span class="tap a" style="left:70%;top:93.5%;--f:.82"></span>
+    </div></div>
+    <div class="say a" style="top:1580px;--f:.03;--hold:3.2s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You ask</small>“Ramesh ka kitna baaki hai?”</p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="call ok a left" style="left:40px;top:1160px;--f:.24"><b>₹150 बाकी</b><span>250 − 100 = 150 · verified</span></div>
+    <div class="say a" style="top:1580px;--f:.44;--hold:3s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You say</small>“Ramesh ka PDF banao”</p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="call mg a right" style="right:30px;top:1500px;--f:.8;z-index:25"><b>PDF → WhatsApp</b><span>By voice. No typing.</span></div>
+  </section>
+
+  <!-- S9 ANY BUSINESS -->
+  <section class="scene" data-i="8">
+    <div class="cap"><span class="step a fade">④ ANY BUSINESS</span><h2 class="h2 a up" style="--at:.15s">Same app. <span class="hl">Your business.</span></h2></div>
+    <div class="phone in"><div class="screen"><div class="sbar"><b>9:41</b><i></i><span>▂▄▆ ᯤ ▮</span></div>
+      <img src="assets/20_c_role.jpg" alt="">
+      <img class="a scr" style="--f:.42" src="assets/21_c_home.jpg" alt="">
+      <img class="a scr" style="--f:.68" src="assets/23_c_saved.jpg" alt="">
+    </div></div>
+    <span class="persona a pop" style="left:40px;top:640px;--f:.05">✂️ Tailor</span>
+    <span class="persona a pop" style="right:40px;top:760px;--f:.1">🥛 Dairy</span>
+    <span class="persona a pop" style="left:30px;top:900px;--f:.15">💇 Salon</span>
+    <span class="persona a pop" style="right:30px;top:1040px;--f:.2">🩺 Clinic</span>
+    <span class="persona a pop" style="left:40px;top:1180px;--f:.25">🚚 Transport</span>
+    <div class="say a" style="top:1580px;--f:.12;--hold:3.6s"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t"><small>You say</small>“Main construction ka thekedaar hoon”</p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="call ok a right" style="right:40px;top:1330px;--f:.74"><b>12 mazdoor · 40 bori</b><span>Labour + Material, one sentence</span></div>
+  </section>
+
+  <!-- S10 AGENTS -->
+  <section class="scene" data-i="9">
+    <div class="pad" style="top:170px">
+      <p class="kicker a fade">Under the hood</p>
+      <h2 class="h2 a up" style="--at:.2s;margin-top:20px">A team of <span class="hl">AI agents</span> behind one voice.</h2>
+    </div>
+    <div class="say a" style="top:560px;--f:.02;animation-name:fade;animation-duration:.8s;animation-fill-mode:both"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0f1e" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p class="t" style="font-size:36px">Your voice, any language</p><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <svg class="wires" width="1080" height="1920" style="position:absolute;inset:0">
+      <path class="a" style="--f:.1" d="M540 720 L540 800"/>
+      <path class="a" style="--f:.28" d="M540 960 C540 1040 290 1040 290 1110"/>
+      <path class="a" style="--f:.36" d="M540 960 C540 1040 790 1040 790 1110"/>
+      <path class="a" style="--f:.44" d="M540 960 L540 1340 C540 1380 290 1360 290 1400"/>
+      <path class="a" style="--f:.52" d="M540 960 L540 1340 C540 1380 790 1360 790 1400"/>
+    </svg>
+    <div class="node router a pop" style="top:800px;--f:.14"><b><span class="dot"></span>Router</b><span>understands what you meant</span></div>
+    <div class="node a up" style="left:84px;top:1110px;--f:.3"><b>Scribe</b><span>files entries into the right page</span></div>
+    <div class="node a up" style="right:84px;top:1110px;--f:.38"><b>Analyst</b><span>answers with exact, checked maths</span></div>
+    <div class="node a up" style="left:84px;top:1400px;--f:.46"><b>Planner</b><span>reminders &amp; what's next</span></div>
+    <div class="node a up" style="right:84px;top:1400px;--f:.54"><b>Architect</b><span>builds new pages as work changes</span></div>
+    <p class="pad a fade src" style="top:1700px;text-align:center;font-size:30px;--f:.66">Gemini for language · our own rules engine for every rupee</p>
+  </section>
+
+  <!-- S11 BUILT FOR BHARAT -->
+  <section class="scene" data-i="10">
+    <div class="pad" style="top:170px">
+      <p class="kicker a fade">Built for Bharat</p>
+      <h2 class="h2 a up" style="--at:.2s;margin-top:20px">Speaks back. Works offline. <span class="hl">Ready to launch.</span></h2>
+    </div>
+    <div class="card3 a up" style="top:640px;--f:.06"><div class="ic">🗣️</div><div><b>Sarvam Bulbul voices</b><span>natural Indian voices reply in your language</span></div></div>
+    <div class="card3 a up" style="top:920px;--f:.3"><div class="ic">📴</div><div><b>Works with no API key</b><span>offline engine for entries, totals, PDF, Excel</span></div></div>
+    <div class="card3 a up" style="top:1200px;--f:.55"><div class="ic">📍</div><div><b>Pilot: 200 users in Pune</b><span>kirana associations, tailoring classes, self-help groups</span></div></div>
+    <div class="card3 a up" style="top:1480px;--f:.7"><div class="ic">₹</div><div><b>Free for individuals</b><span>₹99/month for shops that want exports &amp; sync</span></div></div>
+  </section>
+
+  <!-- S12 CLOSE -->
+  <section class="scene last" data-i="11">
+    <div class="pad a blur" style="top:430px;text-align:center;--at:.2s">
+      <h1 class="h1" style="font-size:100px">India runs on voice.</h1>
+      <h1 class="h1 hl" style="font-size:100px;margin-top:14px">Now its notebooks can too.</h1>
+    </div>
+    <div class="pad a up" style="top:1000px;text-align:center;--f:.35">
+      <img class="logo" src="assets/icon.svg" alt="" style="width:170px;height:170px;border-radius:44px">
+      <p style="font-size:64px;font-weight:800;margin-top:26px">SpeakBook AI</p>
+      <p class="lead" style="margin-top:14px">Built by voice, with Wispr Flow</p>
+    </div>
+    <p class="pad a fade src" style="top:1620px;text-align:center;font-size:30px;--f:.55" id="links">github.com/your-repo · live link</p>
+  </section>
+
+  <div id="bar"></div>
+  <div class="grain"></div>
+</div>
+
+<script>
+// Scene lengths in seconds (≈ narration clip lengths). Override with ?dur=10,16,...  Links with ?links=...
+const DEFAULT = [10, 16, 18, 12, 9, 18, 20, 20, 12, 18, 14, 9];
+const q = new URLSearchParams(location.search);
+const DUR = (q.get('dur') || '').split(',').map(Number).filter((x) => x > 0);
+const D = DUR.length === DEFAULT.length ? DUR : DEFAULT;
+const starts = D.reduce((a, d, i) => (a.push(i ? a[i - 1] + D[i - 1] : 0), a), []);
+const TOTAL = starts[starts.length - 1] + D[D.length - 1];
+if (q.get('links')) document.getElementById('links').textContent = q.get('links');
+document.getElementById('stage').style.setProperty('--T', TOTAL);
+document.querySelectorAll('.scene').forEach((el) => {
+  const i = +el.dataset.i; el.style.setProperty('--s', starts[i]); el.style.setProperty('--d', D[i]);
+});
+// count-up numbers, driven by time
+const counters = [...document.querySelectorAll('[data-count]')].map((el) => {
+  const sc = el.closest('.scene'); const i = +sc.dataset.i;
+  return { el, to: +el.dataset.count, dec: +(el.dataset.dec || 0), suf: el.dataset.suffix || '', t0: starts[i] + D[i] * +(el.dataset.f || 0) + .3 };
+});
+function paintCounters(t) {
+  for (const c of counters) {
+    const p = Math.min(1, Math.max(0, (t - c.t0) / 1.6)); const e = 1 - Math.pow(1 - p, 3);
+    c.el.textContent = (c.to * e).toFixed(c.dec) + c.suf;
+  }
+}
+window.FILM = { total: TOTAL, starts, durs: D };
+window.seek = (t) => {
+  document.getAnimations().forEach((a) => { a.pause(); a.currentTime = t * 1000; });
+  paintCounters(t);
+};
+if (q.get('render')) {
+  window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map((im) => im.decode().catch(() => {})))).then(() => { seek(0); return true; });
+} else {
+  const t0 = performance.now();
+  (function loop() { paintCounters((performance.now() - t0) / 1000); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>

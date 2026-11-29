@@ -1078,6 +1078,15 @@ async function handleUtterance(text, conf = 1) {
   }
   if (DESIGN_WORDS.some((w) => n.includes(normalize(w))) && !analyze(text).nums.length) return designByVoice(text);
 
+  // A bare "haan / ok / yes" with nothing pending must not reach the agents: the Scribe would re-save the last entry.
+  if (state.dialogue.state.mode === 'idle') {
+    const bare = parseConfirm(text);
+    if (bare && bare.yes && !analyze(text).nums.length && analyze(text).tokens.length <= 3) {
+      const msg = t('saved', L());
+      pushLog('ai', msg); renderLog(); return;
+    }
+  }
+
   if (state.health.ai === 'on' && state.dialogue.state.mode === 'idle' && await agentTurn(text)) return;
 
   const out = state.dialogue.handle(text);
