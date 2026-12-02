@@ -17,6 +17,11 @@ entries, **ask questions**, get **calculations**, **PDF bills**, **Excel** and *
 
 The free Render plan sleeps when idle, so the first open can take about 50 seconds.
 
+> **This is the web prototype, not the final app.** The live link is a working web version (a PWA that opens in Chrome on any
+> phone), built during the hackathon to prove the full idea end to end: voice in 13 languages, the AI agents, bills, Excel and
+> WhatsApp. **Next we are building native apps:** an **Android app first** (most of our users are on low-cost Android phones),
+> then iOS and desktop. They will use the same backend API, and add offline speech recognition and phone notifications.
+
 ---
 
 ## Run it (one command, no keys)
