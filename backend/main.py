@@ -455,4 +455,13 @@ def index():
     return FileResponse(FRONTEND / "index.html", headers={"Cache-Control": "no-cache"})
 
 
-app.mount("/", StaticFiles(directory=FRONTEND, html=True), name="frontend")
+class AppShellFiles(StaticFiles):
+    """App files always revalidate (ETag), so a new deploy is never mixed with a stale cached CSS/JS."""
+
+    def file_response(self, *args, **kwargs):
+        res = super().file_response(*args, **kwargs)
+        res.headers["Cache-Control"] = "no-cache"
+        return res
+
+
+app.mount("/", AppShellFiles(directory=FRONTEND, html=True), name="frontend")
