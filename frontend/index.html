@@ -31,7 +31,7 @@
         <p class="wl-sub">Kirana, construction site, boutique, dairy, salon, clinic, transport, farm: say what happened in your language.
           A team of AI agents understands it, files it into the right page, answers your questions and reminds you what is next.</p>
         <div class="wl-biz" aria-label="Works for">
-          <span>Kirana</span><span>Construction</span><span>Tailor</span><span>Dairy</span><span>Salon</span><span>Clinic</span><span>Transport</span><span>Farmer</span><span class="any">+ any business</span>
+          <button type="button" data-use="kirana">Kirana</button><button type="button" data-use="construction">Construction</button><button type="button" data-use="tailor">Tailor</button><button type="button" data-use="dairy">Dairy</button><button type="button" data-use="any">Salon</button><button type="button" data-use="any">Clinic</button><button type="button" data-use="any">Transport</button><button type="button" data-use="home">Home</button><button type="button" class="any" data-use="any">+ any business</button>
         </div>
         <div class="wl-cta">
           <button class="btn accent xl" id="wl-start" type="button"><span>Start speaking</span><span class="btn-arrow" id="wl-start-ico"></span></button>
@@ -56,6 +56,19 @@
         <div class="float-chip c3" lang="mr">नमस्कार</div>
       </div>
     </div>
+    <section class="wl-uses" id="wl-uses" aria-labelledby="uses-title">
+      <div class="uses-head">
+        <p class="eyebrow">Real examples</p>
+        <h2 class="uses-title" id="uses-title">See how it works for <span class="grad">all businesses</span></h2>
+        <p class="uses-sub">Pick a business. Each step shows what the owner says, and what happens in the app.</p>
+      </div>
+      <div class="uses-tabs" role="tablist" aria-label="Business examples" id="uses-tabs"></div>
+      <div class="uses-panel" role="tabpanel" id="uses-panel" aria-live="polite"></div>
+      <div class="uses-cta">
+        <div><b>Ready to try it for your work?</b><span>Pick your language and just speak. Free, no sign-up.</span></div>
+        <button class="btn accent xl" id="uses-start" type="button"><span>Start speaking</span><span class="btn-arrow" data-arrow></span></button>
+      </div>
+    </section>
     <div class="wl-scripts" aria-hidden="true"><div class="wl-marquee" id="wl-marquee"></div></div>
   </section>
 

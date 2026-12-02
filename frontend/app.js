@@ -93,6 +93,7 @@ function paintStaticIcons() {
   $('wl-lock').innerHTML = icon('lock');
   $('ph-mic').innerHTML = icon('mic');
   startDemo();
+  renderUses();
   $('lang-search-ico').innerHTML = icon('search');
   document.querySelectorAll('[data-arrow]').forEach((el) => { el.innerHTML = icon('arrow'); });
   const hellos = ['नमस्ते', 'নমস্কার', 'வணக்கம்', 'నమస్కారం', 'ನಮಸ್ಕಾರ', 'നമസ്കാരം', 'નમસ્તે', 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ', 'ନମସ୍କାର', 'آداب', 'নমস্কাৰ', 'नमस्कार', 'Hello'];
@@ -140,6 +141,111 @@ function startDemo() {
   clearInterval(demoTimer);
   demoTimer = setInterval(paint, 4200);
 }
+
+// ---------------------------------------------------------------- welcome: worked examples, one per business
+
+// Worked examples for the welcome page, written like a user story.
+// problem: [the problem today with a real number, its source]
+// step: [step name, what the owner says, what happens in the app, optional saved values [label, value, highlight?]]
+const USES = [
+  { key: 'tailor', tab: 'Tailor', ico: 'shirt', who: 'Meena Boutique', what: 'A tailor stitching blouses from home',
+    problem: ['India has about 1.2 crore tailors. Most keep measurements and pending payments in a paper register that gets lost or smudged.', 'PLFS 2023-24'],
+    steps: [
+      ['Measurements', 'Sunita chhati 34, kamar 28, baah 14, lambai saade 15', 'Sunita\'s measurement card fills in while Meena holds the tape. "Saade 15" is understood as 15.5.',
+        [['Chest', '34'], ['Waist', '28'], ['Sleeve', '14'], ['Length', '15.5', 1]]],
+      ['New order', 'Sunita blouse, delivery Shukravaar, 500 rupaye, 200 advance', 'A blouse order is saved. "Shukravaar" becomes next Friday\'s date and the balance is worked out.',
+        [['Delivery', 'Friday'], ['Price', '₹500'], ['Advance', '₹200'], ['Balance', '₹300', 1]]],
+      ['Payment', 'Sunita ne 300 diye', '₹300 is added to Sunita\'s account and her balance becomes zero.',
+        [['Paid', '₹300'], ['Balance', '₹0', 1]]],
+      ['Old measurements', 'Sunita ka naap batao', 'Next time Sunita comes, her saved measurements show up. No need to measure again.'],
+      ['Deliveries', 'Delivery kab hai?', 'Lists the coming deliveries by date, and who still has money pending.'],
+      ['Bill', 'Sunita ka bill banao', 'A PDF bill is made, ready to send to Sunita on WhatsApp.'],
+    ] },
+  { key: 'kirana', tab: 'Kirana', ico: 'book', who: 'Sai General Store', what: 'A neighbourhood grocery shop',
+    problem: ['India has about 1.3 crore kirana stores, handling 91% of grocery trade. Most udhaar is still written in a khata notebook.', 'Industry estimates; Redseer 2025'],
+    steps: [
+      ['Udhaar', 'Ramesh ko 500 ka udhaar', '₹500 is added to Ramesh\'s udhaar with today\'s date.',
+        [['Ramesh', '+₹500 udhaar', 1]]],
+      ['Payment', 'Ramesh ne 200 diye', '₹200 is taken off Ramesh\'s udhaar.',
+        [['Paid', '₹200'], ['Still owes', '₹300', 1]]],
+      ['Stock', 'Chawal 20 kilo aaya', '20 kg of rice is added to stock.',
+        [['Rice', '+20 kg', 1]]],
+      ['Daily sales', 'Aaj ki bikri 4500', 'Today\'s sales are saved.',
+        [['Today', '₹4,500', 1]]],
+      ['Check dues', 'Ramesh ka kitna baaki?', 'Shows Ramesh owes ₹300, added up from every udhaar and payment.'],
+      ['Hisaab', 'Ramesh ka hisaab PDF banao', 'A PDF of Ramesh\'s full hisaab is made, ready to send on WhatsApp.'],
+    ] },
+  { key: 'construction', tab: 'Construction', ico: 'users', who: 'Shree Builders', what: 'A site contractor paying labourers every week',
+    problem: ['About 5.65 crore construction workers are registered with welfare boards. Contractors still track their attendance and wages in a diary.', 'Rajya Sabha reply, Jul 2024'],
+    steps: [
+      ['Attendance', 'Raju, Sonu aur Pappu aaj present, Pappu aadha din', 'Today\'s attendance is marked for all three, with Pappu as half day.',
+        [['Raju', 'Full day'], ['Sonu', 'Full day'], ['Pappu', 'Half day', 1]]],
+      ['Material', 'Cement 40 bori aayi', '40 bags of cement are added to the site\'s material record.',
+        [['Cement', '+40 bags', 1]]],
+      ['Expense', 'Diesel 800 kharcha', '₹800 for diesel is saved as a site expense.',
+        [['Diesel', '₹800', 1]]],
+      ['Days worked', 'Is hafte kitne mazdoor aaye?', 'Shows how many days each labourer worked this week.'],
+      ['Labour bill', 'Is hafte ka labour bill banao', 'Wages are worked out (days × daily rate) and a PDF bill is made.'],
+    ] },
+  { key: 'dairy', tab: 'Dairy', ico: 'package', who: 'Gokul Dairy', what: 'A family selling milk to the village dairy',
+    problem: ['Over 8 crore farmers depend on dairy, and India produced 239 million tonnes of milk in 2023-24. Litres and fat are noted on paper slips.', 'Ministry of Animal Husbandry & Dairying, PIB 2025'],
+    steps: [
+      ['Morning milk', 'Subah 6 litre, fat 4.2', 'Morning milk is saved for today.',
+        [['Milk', '6 L'], ['Fat', '4.2', 1]]],
+      ['Evening milk', 'Shaam 5 litre, fat 4', 'Evening milk is saved for today.',
+        [['Milk', '5 L'], ['Fat', '4.0', 1]]],
+      ['Money received', 'Dairy se 4000 mile', '₹4,000 received from the dairy is saved.',
+        [['Received', '₹4,000', 1]]],
+      ['Feed', 'Chara 500 kharcha', '₹500 is saved as a feed expense.',
+        [['Fodder', '₹500', 1]]],
+      ['Month check', 'Is mahine kitna doodh?', 'Shows this month\'s total litres and average fat, to check against the dairy\'s payment.'],
+    ] },
+  { key: 'home', tab: 'Home', ico: 'wallet', who: 'Sharma household', what: 'A homemaker keeping the monthly ghar ka hisaab',
+    problem: ['2.79 crore domestic workers are registered on e-Shram. Homes still track the maid\'s leave and the milkman\'s litres with marks on a calendar.', 'Ministry of Labour, Mar 2023'],
+    steps: [
+      ['Milk', 'Aaj 2 litre doodh aaya', '2 litres of milk are saved for today.',
+        [['Milk', '2 L', 1]]],
+      ['Maid', 'Bai aaj nahi aayi', 'Today is marked as a leave day for Bai.',
+        [['Bai', 'Absent', 1]]],
+      ['Expense', 'Sabzi 200 kharcha', '₹200 is saved under household expenses.',
+        [['Vegetables', '₹200', 1]]],
+      ['Milkman bill', 'Doodhwale ko kitna dena hai?', 'Adds this month\'s litres × ₹60 rate and shows what to pay.'],
+      ['Maid leave', 'Bai kitne din nahi aayi?', 'Counts Bai\'s leave days this month.'],
+    ] },
+  { key: 'any', tab: 'Any business', ico: 'sparkle', who: 'Glow Salon', what: 'A business with no ready-made template',
+    problem: ['India has 7.3 crore+ registered MSMEs: salons, clinics, transport, tuition. Few apps are made for their kind of work, or work in their language.', 'Ministry of MSME, PIB Dec 2025'],
+    steps: [
+      ['Set up', 'Mera salon hai, services aur customers ka hisaab rakhna hai', 'The app makes Services, Customers and Payments pages from this one sentence.'],
+      ['Service', 'Neha ka facial aur haircut, 1500 UPI se', 'Neha\'s visit is saved with the amount and how she paid.',
+        [['Neha', 'Facial + haircut'], ['Amount', '₹1,500', 1], ['Paid by', 'UPI']]],
+      ['Booking', 'Priya ka bridal makeup, 8000, 3000 advance', 'The booking is saved with the balance still to collect.',
+        [['Price', '₹8,000'], ['Advance', '₹3,000'], ['Balance', '₹5,000', 1]]],
+      ['Earnings', 'Aaj kitni kamai hui?', 'Shows today\'s total from every service.'],
+    ] },
+];
+let useKey = 'tailor';
+function renderUses() {
+  $('uses-tabs').innerHTML = USES.map((u) => `<button class="uses-tab" type="button" role="tab" data-use="${u.key}" aria-selected="${u.key === useKey}">
+      <span class="uses-tab-ico">${icon(u.ico)}</span>${esc(u.tab)}</button>`).join('');
+  const u = USES.find((x) => x.key === useKey);
+  $('uses-panel').innerHTML = `<div class="uses-who"><b>${esc(u.who)}</b><span>${esc(u.what)}</span></div>
+    <p class="uses-problem"><b>The problem today:</b> ${esc(u.problem[0])} <span class="src">Source: ${esc(u.problem[1])}</span></p>
+    <ol class="uses-steps">${u.steps.map(([title, say, does, rec], i) => `<li class="use-step" style="--d:${i * 60}ms">
+      <div class="use-top"><span class="use-n">${i + 1}</span><b>${esc(title)}</b></div>
+      <div class="use-say"><small>Owner says</small><p>“${esc(say)}”</p></div>
+      <div class="use-does"><span class="use-arrow" aria-hidden="true">${icon('arrow')}</span><p>${esc(does)}</p></div>
+      ${rec ? `<div class="use-chips">${rec.map(([k, v, hi]) => `<span${hi ? ' class="hi"' : ''}>${esc(k)} <b>${esc(v)}</b></span>`).join('')}</div>` : ''}
+    </li>`).join('')}</ol>`;
+}
+function pickUse(key, scroll) {
+  useKey = USES.some((u) => u.key === key) ? key : 'any';
+  renderUses();
+  const tab = $('uses-tabs').querySelector('[aria-selected="true"]');
+  $('uses-tabs').scrollLeft = tab.offsetLeft - 20;
+  if (scroll) $('wl-uses').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('uses-tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-use]'); if (b) pickUse(b.dataset.use); });
+document.querySelector('.wl-biz').addEventListener('click', (e) => { const b = e.target.closest('[data-use]'); if (b) pickUse(b.dataset.use, true); });
 
 // ---------------------------------------------------------------- voice
 
@@ -242,7 +348,7 @@ function renderLangGrid() {
     });
     $('lang-empty').hidden = shown > 0;
   });
-  $('wl-start').onclick = () => { show('lang'); if (state.lang) pickLang(state.lang); };
+  $('wl-start').onclick = $('uses-start').onclick = () => { show('lang'); if (state.lang) pickLang(state.lang); };
   $('lang-back').onclick = () => { stopSpeaking(); mic.stop(true); show('welcome'); };
   $('lang-voice').onclick = () => {
     if (state.listening) { toggleMic(); return; }
